@@ -1,0 +1,30 @@
+[
+  {
+    "id": "gh_verbos-argumentativos",
+    "name": "Verbos argumentativos",
+    "file": "./mazos/01 - Verbos argumentativos.md",
+    "folder": null,
+    "version": 1
+  },
+  {
+    "id": "gh_sustantivos-conceptuales",
+    "name": "Sustantivos conceptuales",
+    "file": "./mazos/02 - Sustantivos conceptuales.md",
+    "folder": null,
+    "version": 1
+  },
+  {
+    "id": "gh_adjetivos-criticos",
+    "name": "Adjetivos críticos",
+    "file": "./mazos/03 - Adjetivos criticos.md",
+    "folder": null,
+    "version": 1
+  },
+  {
+    "id": "gh_adverbios-discursivos",
+    "name": "Adverbios discursivos",
+    "file": "./mazos/04 - Adverbios discursivos.md",
+    "folder": null,
+    "version": 1
+  }
+]

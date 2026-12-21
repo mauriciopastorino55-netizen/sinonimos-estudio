@@ -1,0 +1,27 @@
+# Adverbios discursivos
+
+- **tácitamente** [adverbio] :: sin decirlo | de forma sobreentendida
+- **implícitamente** [adverbio] :: sin expresarlo | de modo indirecto
+- **ostensiblemente** [adverbio] :: de forma muy visible | abiertamente
+- **palmariamente** [adverbio] :: de manera indiscutible | con total evidencia
+- **cabalmente** [adverbio] :: por completo | con plena exactitud
+- **íntegramente** [adverbio] :: en su totalidad | sin omitir nada
+- **someramente** [adverbio] :: por encima | de manera superficial
+- **sucintamente** [adverbio] :: en pocas palabras | de forma resumida
+- **escuetamente** [adverbio] :: con brevedad estricta | sin adornos
+- **taxativamente** [adverbio] :: de manera terminante | sin admitir réplica
+- **categóricamente** [adverbio] :: rotundamente | sin dejar dudas
+- **tajantemente** [adverbio] :: de modo cortante | sin concesiones
+- **correlativamente** [adverbio] :: en relación mutua | a la par
+- **recíprocamente** [adverbio] :: mutuamente | en ambos sentidos
+- **subsidiariamente** [adverbio] :: en segundo plano | como respaldo
+- **tangencialmente** [adverbio] :: de soslayo | apenas rozando el asunto
+- **oblicuamente** [adverbio] :: de costado | de manera indirecta
+- **soslayadamente** [adverbio] :: con evasivas | pasando de largo
+- **subrepticiamente** [adverbio] :: a escondidas | con sigilo
+- **paulatinamente** [adverbio] :: poco a poco | de forma gradual
+- **inexorablemente** [adverbio] :: de manera inevitable | sin freno posible
+- **indefectiblemente** [adverbio] :: sin falta | de forma infalible
+- **insensiblemente** [adverbio] :: sin que se note | de modo imperceptible
+- **paradójicamente** [adverbio] :: de forma contradictoria | contra lo esperado
+- **presumiblemente** [adverbio] :: probablemente | según puede suponerse

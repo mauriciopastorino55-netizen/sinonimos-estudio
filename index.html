@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b10" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sinónimos" />
+  <title>Sinónimos</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121622;
+      --surface-2: #191f30;
+      --surface-elev: #141926;
+      --text: #eef2ff;
+      --muted: #8b95b0;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-bg-hover: rgba(255, 255, 255, 0.085);
+      --backdrop: rgba(0, 0, 0, 0.62);
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --danger: #ff8fa3;
+      --danger-bg: rgba(255, 80, 100, 0.14);
+      --title-grad-start: #ffffff;
+      --cue-size: 20px;
+      --word-size: 32px;
+      --slide-dur: 0.30s;
+      --fade-dur: 0.24s;
+      --word-color: #fde047;
+      --cue-bg: rgba(34, 211, 238, 0.085);
+      --cue-border: rgba(34, 211, 238, 0.24);
+      --cue-text: #e0f2fe;
+      --yes-bg: color-mix(in srgb, var(--accent-2) 16%, rgba(255, 255, 255, 0.04));
+      --yes-border: color-mix(in srgb, var(--accent-2) 48%, transparent);
+      --yes-text: #eef2ff;
+      --no-bg: rgba(255, 255, 255, 0.055);
+      --no-border: rgba(255, 255, 255, 0.16);
+      --no-text: #cbd5e1;
+      --reveal-btn-bg: linear-gradient(180deg, rgba(124, 92, 255, 0.22), rgba(34, 211, 238, 0.12));
+      --reveal-btn-border: rgba(124, 92, 255, 0.44);
+    }
+
+    body.opt-palette-2 {
+      --cue-bg: rgba(251, 191, 36, 0.08);
+      --cue-border: rgba(251, 191, 36, 0.24);
+      --cue-text: #fef3c7;
+      --yes-bg: rgba(251, 191, 36, 0.14);
+      --yes-border: rgba(251, 191, 36, 0.42);
+      --yes-text: #fef9c3;
+      --reveal-btn-bg: linear-gradient(180deg, rgba(251, 191, 36, 0.20), rgba(217, 119, 6, 0.10));
+      --reveal-btn-border: rgba(251, 191, 36, 0.38);
+    }
+
+    body.light {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #edf0f7;
+      --surface-elev: #ffffff;
+      --text: #111827;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --card-bg: #ffffff;
+      --card-bg-hover: #f1f5f9;
+      --backdrop: rgba(15, 23, 42, 0.38);
+      --accent: #5b42f3;
+      --accent-2: #0891b2;
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.10);
+      --title-grad-start: #0f172a;
+      --word-color: #ca8a04;
+      --cue-bg: rgba(8, 145, 178, 0.08);
+      --cue-border: rgba(8, 145, 178, 0.24);
+      --cue-text: #155e75;
+      --yes-bg: rgba(8, 145, 178, 0.12);
+      --yes-border: rgba(8, 145, 178, 0.42);
+      --yes-text: #0f172a;
+      --no-bg: #ffffff;
+      --no-border: rgba(15, 23, 42, 0.18);
+      --no-text: #334155;
+      --reveal-btn-bg: linear-gradient(180deg, rgba(91, 66, 243, 0.12), rgba(8, 145, 178, 0.08));
+      --reveal-btn-border: rgba(91, 66, 243, 0.32);
+    }
+
+    body.light.opt-palette-2 {
+      --cue-bg: rgba(245, 158, 11, 0.10);
+      --cue-border: rgba(217, 119, 6, 0.26);
+      --cue-text: #78350f;
+      --yes-bg: rgba(245, 158, 11, 0.16);
+      --yes-border: rgba(217, 119, 6, 0.42);
+      --yes-text: #451a03;
+      --reveal-btn-bg: linear-gradient(180deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.08));
+      --reveal-btn-border: rgba(217, 119, 6, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 14% 14%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 46%),
+        radial-gradient(circle at 86% 86%, color-mix(in srgb, #fde047 9%, transparent), transparent 46%);
+    }
+
+    body.light .bg-glow {
+      background:
+        radial-gradient(circle at 14% 14%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 46%),
+        radial-gradient(circle at 86% 86%, color-mix(in srgb, var(--accent-2) 6%, transparent), transparent 46%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    /* ============ HOME VIEW (fiel a Vocabulario / Flashcards) ============ */
+    .home-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      gap: 14px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      user-select: none;
+      transition: transform var(--slide-dur) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--fade-dur) ease;
+      will-change: transform, opacity;
+    }
+
+    .home-view.slide-out-left { transform: translateX(-105%); opacity: 0; }
+    .home-view.slide-in-prep-left { transform: translateX(-105%); opacity: 0; transition: none !important; }
+    .home-view.slide-out-right { transform: translateX(105%); opacity: 0; }
+    .home-view.slide-in-prep-right { transform: translateX(105%); opacity: 0; transition: none !important; }
+
+    .home-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      min-height: 40px;
+    }
+
+    .home-header.is-root .home-title-wrap {
+      justify-content: center;
+    }
+
+    .home-header.is-root .home-header-actions {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .home-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .home-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: linear-gradient(135deg, var(--title-grad-start) 25%, #fde047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light .home-title {
+      background: linear-gradient(135deg, var(--title-grad-start) 25%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .home-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.94);
+      background: var(--card-bg-hover);
+    }
+
+    .folder-menu-wrap {
+      position: relative;
+    }
+
+    .folder-menu-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 152px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      z-index: 40;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .folder-menu-wrap.open .folder-menu-popover {
+      display: flex;
+    }
+
+    .folder-menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .folder-menu-item:active,
+    .folder-menu-item:hover {
+      background: var(--card-bg-hover);
+    }
+
+    .folder-menu-item.is-danger {
+      color: var(--danger);
+    }
+
+    .folder-menu-item.is-danger:active,
+    .folder-menu-item.is-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .root-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0 0;
+      flex-shrink: 0;
+    }
+
+    .root-hero-art {
+      width: 92px;
+      height: 92px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+
+    body.light .root-hero-art {
+      filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.14));
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: -6px;
+      flex-shrink: 0;
+    }
+
+    .crumb-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      color: var(--accent-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .crumb-current {
+      color: var(--text);
+      font-weight: 600;
+      padding: 2px 4px;
+    }
+
+    .home-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-upload {
+      flex: 1;
+      border: 1px dashed color-mix(in srgb, var(--accent-2) 60%, transparent);
+      background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-folder-new {
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-upload:active,
+    .btn-folder-new:active {
+      transform: scale(0.98);
+    }
+
+    .deck-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .deck-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .folder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .folder-row:active {
+      transform: scale(0.99);
+      background: var(--card-bg-hover);
+    }
+
+    .folder-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .folder-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .folder-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .folder-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .deck-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .deck-item:active {
+      transform: scale(0.99);
+      background: var(--card-bg-hover);
+    }
+
+    .deck-item.active {
+      border-color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--card-bg));
+    }
+
+    .deck-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .deck-name {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deck-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-mini:active {
+      transform: scale(0.95);
+    }
+
+    .btn-del {
+      background: var(--danger-bg);
+      border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+      padding: 28px 18px;
+      line-height: 1.5;
+    }
+
+    /* ============ STUDY VIEW (una mano, pulgar abajo, cero saltos) ============ */
+    .study-view {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform, opacity;
+      transition: transform var(--slide-dur) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--fade-dur) ease;
+    }
+
+    .study-view.slide-out-right { transform: translateX(105%); opacity: 0; }
+    .study-view.slide-in-prep-right { transform: translateX(105%); opacity: 0; transition: none !important; }
+
+    /* Barra fina opcional (apagada por defecto) */
+    .thin-topbar {
+      display: none;
+      flex-shrink: 0;
+      position: relative;
+      padding: max(6px, env(safe-area-inset-top)) 14px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      z-index: 6;
+    }
+
+    .study-view.show-topbar .thin-topbar {
+      display: flex;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topbar-back {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 2px 6px 2px 0;
+      cursor: pointer;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .topbar-title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-stats {
+      flex-shrink: 0;
+      margin-right: 36px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .thin-topbar-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .thin-topbar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.28s ease;
+    }
+
+    /* Botón flotante discreto de ajustes en práctica */
+    .study-gear-btn {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 12;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      color: var(--muted);
+      opacity: 0.42;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.14s ease, top 0.18s ease;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .study-view.show-topbar .study-gear-btn {
+      top: max(4px, calc(env(safe-area-inset-top) + 1px));
+      width: 30px;
+      height: 30px;
+      opacity: 0.65;
+    }
+
+    .study-gear-btn:active {
+      opacity: 1;
+      transform: scale(0.92);
+    }
+
+    /* Escenario central */
+    .study-shell {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    }
+
+    .study-view.show-topbar .study-shell {
+      padding-top: 14px;
+    }
+
+    .study-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 4px;
+      cursor: pointer;
+    }
+
+    .review-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--word-color);
+      background: color-mix(in srgb, var(--word-color) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--word-color) 28%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: -6px;
+    }
+
+    .category-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .cue-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cue-item {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 15px;
+      background: var(--cue-bg);
+      border: 1px solid var(--cue-border);
+      color: var(--cue-text);
+      font-size: var(--cue-size);
+      font-weight: 560;
+      line-height: 1.3;
+      text-align: center;
+      letter-spacing: -0.005em;
+    }
+
+    /* Contenedor de respuesta con altura fija reservada (cero saltos al revelar) */
+    .answer-slot {
+      width: 100%;
+      min-height: calc(var(--word-size) * 1.45 + 22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px dashed var(--border-strong);
+      background: color-mix(in srgb, var(--surface) 45%, transparent);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .answer-slot.is-revealed {
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--word-color) 32%, var(--border));
+      background: color-mix(in srgb, var(--word-color) 7%, transparent);
+    }
+
+    .answer-word {
+      font-size: var(--word-size);
+      font-weight: 780;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--word-color);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .answer-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(var(--word-size) * 1.18);
+      color: var(--muted);
+      font-size: calc(var(--word-size) * 0.85);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .answer-line {
+      width: 72px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    /* Zona inferior para el pulgar (altura estable para evitar saltos) */
+    .thumb-dock {
+      flex-shrink: 0;
+      width: 100%;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .dock-prompt {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+      margin-bottom: -2px;
+    }
+
+    .btn-reveal {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 16px;
+      border: 1px solid var(--reveal-btn-border);
+      background: var(--reveal-btn-bg);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 720;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-reveal:active {
+      transform: scale(0.985);
+    }
+
+    .btn-judge {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 15px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-judge:active {
+      transform: scale(0.985);
+    }
+
+    .btn-judge.is-yes {
+      background: var(--yes-bg);
+      border: 1px solid var(--yes-border);
+      color: var(--yes-text);
+    }
+
+    .btn-judge.is-no {
+      background: var(--no-bg);
+      border: 1px solid var(--no-border);
+      color: var(--no-text);
+    }
+
+    /* Pantalla de cierre de mazo */
+    .summary-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 16px 6px;
+    }
+
+    .summary-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .summary-deck {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: -12px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .summary-stat {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 12px;
+    }
+
+    .summary-stat-val {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .summary-stat.is-accent .summary-stat-val {
+      color: var(--word-color);
+    }
+
+    .summary-stat-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .summary-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .btn-summary {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 15px;
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-summary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-summary.is-primary {
+      background: var(--yes-bg);
+      border-color: var(--yes-border);
+      color: var(--yes-text);
+    }
+
+    /* ============ DRAWER AJUSTES ============ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 31;
+      background: var(--surface-elev);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px max(24px, env(safe-area-inset-bottom));
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      user-select: none;
+    }
+
+    .drawer.open {
+      transform: translateY(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 16.5px;
+      font-weight: 750;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .slider-label span:last-child {
+      color: var(--accent-2);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-2);
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .seg-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .seg-options-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .seg-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 10px 8px;
+      font-size: 13.5px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+
+    .seg-btn.active {
+      background: color-mix(in srgb, var(--accent-2) 16%, var(--card-bg));
+      border-color: var(--accent-2);
+      color: var(--text);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      background: color-mix(in srgb, var(--muted) 38%, transparent);
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .switch.on {
+      background: var(--accent-2);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+
+    .switch.on::after {
+      transform: translateX(20px);
+    }
+
+    .btn-drawer-action {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .btn-drawer-action:active {
+      transform: scale(0.985);
+      background: var(--card-bg-hover);
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .color-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    body.light .color-swatch {
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    .color-swatch:active {
+      transform: scale(0.92);
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2.5px var(--surface-elev), 0 0 0 4.5px var(--text);
+      transform: scale(1.06);
+    }
+
+    /* ============ MODALES (Crear carpeta / Mover mazo) ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-title {
+      font-size: 16.5px;
+      font-weight: 750;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent-2);
+    }
+
+    .modal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .modal-list-item {
+      width: 100%;
+      text-align: left;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-list-item.is-current {
+      border-color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 12%, var(--card-bg));
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 24px);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- ============ PANTALLA PRINCIPAL ============ -->
+    <section class="home-view" id="homeView">
+      <header class="home-header is-root" id="homeHeader">
+        <div class="home-title-wrap">
+          <div class="home-title" id="homeTitle">Sinónimos</div>
+        </div>
+        <div class="home-header-actions">
+          <div class="folder-menu-wrap view-hidden" id="folderMenuWrap">
+            <button type="button" class="btn-icon" id="folderMenuBtn" aria-label="Opciones de carpeta" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="5" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="12" cy="19" r="2"></circle>
+              </svg>
+            </button>
+            <div class="folder-menu-popover" id="folderMenuPopover" role="menu">
+              <button type="button" class="folder-menu-item" id="folderRenameBtn" role="menuitem">Renombrar</button>
+              <button type="button" class="folder-menu-item is-danger" id="folderDeleteBtn" role="menuitem">Borrar</button>
+            </div>
+          </div>
+          <button type="button" class="btn-icon" id="openSettings" aria-label="Ajustes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="root-hero" id="rootHero" aria-hidden="true">
+        <svg class="root-hero-art" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sCardGrad" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#222a40"/>
+              <stop offset="100%" stop-color="#131827"/>
+            </linearGradient>
+          </defs>
+          <rect x="16" y="16" width="88" height="88" rx="22" fill="url(#sCardGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+          <path d="M31 47 C41 33, 51 33, 60 47 S79 61, 89 47" stroke="#fde047" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+          <path d="M31 73 C41 59, 51 59, 60 73 S79 87, 89 73" stroke="#22d3ee" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="breadcrumb view-hidden" id="folderBreadcrumb"></div>
+
+      <div class="home-actions">
+        <label class="btn-upload">
+          + Cargar archivo .md
+          <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+        </label>
+        <button type="button" class="btn-folder-new" id="newFolderBtn">+ Carpeta</button>
+      </div>
+
+      <div class="deck-list" id="deckList"></div>
+    </section>
+
+    <!-- ============ PANTALLA DE PRÁCTICA ============ -->
+    <section class="study-view view-hidden" id="studyView">
+      <div class="thin-topbar" id="thinTopbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-back" id="topbarBackBtn" aria-label="Volver al inicio">‹</button>
+          <span class="topbar-title-text" id="topbarTitle"></span>
+        </div>
+        <span class="topbar-stats" id="topbarStats"></span>
+        <div class="thin-topbar-track">
+          <div class="thin-topbar-fill" id="topbarFill"></div>
+        </div>
+      </div>
+
+      <button type="button" class="study-gear-btn" id="studySettingsBtn" aria-label="Ajustes">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <div class="study-shell" id="studyCardArea">
+        <div class="study-stage" id="studyStage">
+          <div class="review-badge view-hidden" id="reviewBadge">Repaso de pendientes</div>
+          <div class="category-label" id="categoryLabel"></div>
+          <div class="cue-list" id="cueList"></div>
+          <div class="answer-slot" id="answerSlot" aria-live="polite">
+            <div class="answer-placeholder" id="answerPlaceholder"><span class="answer-line"></span></div>
+            <div class="answer-word view-hidden" id="answerWord"></div>
+          </div>
+        </div>
+
+        <div class="thumb-dock" id="thumbDock"></div>
+      </div>
+
+      <div class="study-shell view-hidden" id="summaryArea">
+        <div class="summary-card">
+          <div class="summary-title" id="summaryTitle">Ronda completada</div>
+          <div class="summary-deck" id="summaryDeck"></div>
+          <div class="summary-stats">
+            <div class="summary-stat is-accent">
+              <div class="summary-stat-val" id="summaryCorrect">0</div>
+              <div class="summary-stat-lbl">Acertadas</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-stat-val" id="summaryMissed">0</div>
+              <div class="summary-stat-lbl">Pendientes</div>
+            </div>
+          </div>
+          <div class="summary-actions" id="summaryActions"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Backdrop y Drawer Ajustes -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <section class="drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title">Ajustes</div>
+      <button type="button" class="btn-icon" id="closeSettings">Listo</button>
+    </div>
+
+    <div class="seg-group">
+      <div class="slider-label"><span>Tema</span></div>
+      <div class="seg-options-2">
+        <button type="button" class="seg-btn active" id="themeDarkBtn">Oscuro</button>
+        <button type="button" class="seg-btn" id="themeLightBtn">Claro</button>
+      </div>
+    </div>
+
+    <div class="seg-group">
+      <div class="slider-label"><span>Paleta de pistas</span></div>
+      <div class="seg-options-2">
+        <button type="button" class="seg-btn active" id="optPalette1Btn">1</button>
+        <button type="button" class="seg-btn" id="optPalette2Btn">2</button>
+      </div>
+    </div>
+
+    <div class="seg-group">
+      <div class="slider-label"><span>Color de palabra revelada</span></div>
+      <div class="color-swatches" id="wordColorSwatches" role="group" aria-label="Color de palabra revelada">
+        <button type="button" class="color-swatch active" data-color="yellow" aria-label="Amarillo"></button>
+        <button type="button" class="color-swatch" data-color="amber" aria-label="Ámbar"></button>
+        <button type="button" class="color-swatch" data-color="cyan" aria-label="Cian"></button>
+        <button type="button" class="color-swatch" data-color="green" aria-label="Verde"></button>
+        <button type="button" class="color-swatch" data-color="coral" aria-label="Coral"></button>
+        <button type="button" class="color-swatch" data-color="violet" aria-label="Lila"></button>
+      </div>
+    </div>
+
+    <div class="seg-group">
+      <div class="slider-label"><span>Orden de palabras</span></div>
+      <div class="seg-options-2" id="orderGroup" role="group" aria-label="Orden de palabras">
+        <button type="button" class="seg-btn active" data-order="random">Aleatorio</button>
+        <button type="button" class="seg-btn" data-order="seq">Secuencial</button>
+      </div>
+    </div>
+
+    <div class="seg-group">
+      <div class="slider-label"><span>Palabras no acertadas</span></div>
+      <div class="seg-options-2" id="retryGroup" role="group" aria-label="Palabras no acertadas">
+        <button type="button" class="seg-btn active" data-retry="end">Al final</button>
+        <button type="button" class="seg-btn" data-retry="inline">En la ronda</button>
+      </div>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Tamaño de pistas</span>
+        <span id="cueSizeVal">20 px</span>
+      </div>
+      <input type="range" id="cueSizeSlider" min="16" max="28" step="1" value="20" />
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Tamaño de palabra</span>
+        <span id="wordSizeVal">32 px</span>
+      </div>
+      <input type="range" id="wordSizeSlider" min="24" max="42" step="1" value="32" />
+    </div>
+
+    <div class="toggle-row" id="topbarToggleRow" role="switch" aria-checked="false" tabindex="0">
+      <span>Barra superior fina</span>
+      <div class="switch" id="topbarSwitch"></div>
+    </div>
+
+    <div class="toggle-row" id="categoryToggleRow" role="switch" aria-checked="true" tabindex="0">
+      <span>Mostrar categoría gramatical</span>
+      <div class="switch on" id="categorySwitch"></div>
+    </div>
+
+    <div class="toggle-row" id="firstLetterToggleRow" role="switch" aria-checked="false" tabindex="0">
+      <span>Mostrar primera letra</span>
+      <div class="switch" id="firstLetterSwitch"></div>
+    </div>
+
+    <button type="button" class="btn-drawer-action view-hidden" id="resetDeckBtn">Reiniciar progreso del mazo</button>
+  </section>
+
+  <!-- Modal Carpeta (crear / renombrar) -->
+  <div class="modal-backdrop" id="folderModal">
+    <div class="modal-card">
+      <div class="modal-title" id="folderModalTitle">Nueva carpeta</div>
+      <input type="text" class="modal-input" id="folderNameInput" maxlength="48" placeholder="Nombre de la carpeta" />
+      <div class="modal-actions">
+        <button type="button" class="btn-icon" id="folderModalCancel">Cancelar</button>
+        <button type="button" class="btn-primary" id="folderModalSave">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mover Mazo -->
+  <div class="modal-backdrop" id="moveModal">
+    <div class="modal-card">
+      <div class="modal-title">Mover a carpeta</div>
+      <div class="modal-list" id="moveFolderList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-icon" id="moveModalCancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    //  CONFIGURACIÓN Y ESTADO
+    // =========================================================================
+    const STORE_DOCS_KEY = 'sinonimos_local_docs_v1';
+    const STORE_FOLDERS_KEY = 'sinonimos_folders_v1';
+    const STORE_FOLDER_OVERRIDES_KEY = 'sinonimos_folder_overrides_v1';
+    const STORE_HIDDEN_GH_KEY = 'sinonimos_hidden_gh_v1';
+    const STORE_PROGRESS_KEY = 'sinonimos_progress_v1';
+    const STORE_SETTINGS_KEY = 'sinonimos_settings_v1';
+    const STORE_LAST_DOC_KEY = 'sinonimos_last_doc_v1';
+
+    const FALLBACK_SAMPLE_MD = `# Muestra: Verbos argumentativos
+
+- **aducir** [verbo] :: alegar | presentar como prueba
+- **soslayar** [verbo] :: pasar por alto | evitar de costado
+- **dirimir** [verbo] :: resolver una disputa | fallar sobre un conflicto
+- **subsumir** [verbo] :: incluir bajo una categoría | englobar en algo mayor
+- **escamotear** [verbo] :: ocultar con habilidad | hacer desaparecer un dato
+- **socavar** [verbo] :: minar desde abajo | debilitar los cimientos
+- **colegir** [verbo] :: deducir | sacar en conclusión
+- **matizar** [verbo] :: graduar una afirmación | introducir reservas`;
+
+    const WORD_COLORS = {
+      yellow: { dark: '#fde047', light: '#ca8a04' },
+      amber:  { dark: '#f59e0b', light: '#b45309' },
+      cyan:   { dark: '#22d3ee', light: '#0891b2' },
+      green:  { dark: '#4ade80', light: '#15803d' },
+      coral:  { dark: '#fb7185', light: '#be123c' },
+      violet: { dark: '#c084fc', light: '#7e22ce' }
+    };
+
+    const DEFAULT_SETTINGS = {
+      theme: 'dark',
+      optPalette: 1,
+      wordColor: 'yellow',
+      order: 'random',
+      retryMode: 'end',
+      cueSize: 20,
+      wordSize: 32,
+      showTopbar: false,
+      showCategory: true,
+      showFirstLetter: false
+    };
+
+    let settings = loadJSON(STORE_SETTINGS_KEY, DEFAULT_SETTINGS, true);
+    let folders = loadJSON(STORE_FOLDERS_KEY, []);
+    let localDocs = loadJSON(STORE_DOCS_KEY, []);
+    let folderOverrides = loadJSON(STORE_FOLDER_OVERRIDES_KEY, {});
+    let hiddenGhIds = loadJSON(STORE_HIDDEN_GH_KEY, []);
+    let progressMap = loadJSON(STORE_PROGRESS_KEY, {});
+    let remoteDocs = [];
+
+    let currentFolderId = null;
+    let lastFolderId = null;
+    let activeDocId = localStorage.getItem(STORE_LAST_DOC_KEY) || null;
+    let activeDoc = null;
+    let activeCards = [];      // [{ word, category, cues }]
+    let session = null;        // { queue: number[], pos: number, correct: number[], missed: number[], total: number, mode: 'full'|'review', cueOrders: object }
+    let isRevealed = false;
+    let currentView = 'home';  // 'home' | 'study'
+    let isTransitioning = false;
+    let suppressNextClick = false;
+    let folderModalMode = 'create';
+    let toastTimer = null;
+
+    // Referencias DOM
+    const themeColorMeta = document.getElementById('themeColorMeta');
+    const homeView = document.getElementById('homeView');
+    const homeHeader = document.getElementById('homeHeader');
+    const homeTitle = document.getElementById('homeTitle');
+    const rootHero = document.getElementById('rootHero');
+    const folderBreadcrumb = document.getElementById('folderBreadcrumb');
+    const folderMenuWrap = document.getElementById('folderMenuWrap');
+    const folderMenuBtn = document.getElementById('folderMenuBtn');
+    const folderRenameBtn = document.getElementById('folderRenameBtn');
+    const folderDeleteBtn = document.getElementById('folderDeleteBtn');
+    const mdFileInput = document.getElementById('mdFileInput');
+    const newFolderBtn = document.getElementById('newFolderBtn');
+    const deckList = document.getElementById('deckList');
+
+    const studyView = document.getElementById('studyView');
+    const topbarBackBtn = document.getElementById('topbarBackBtn');
+    const topbarTitle = document.getElementById('topbarTitle');
+    const topbarStats = document.getElementById('topbarStats');
+    const topbarFill = document.getElementById('topbarFill');
+    const studySettingsBtn = document.getElementById('studySettingsBtn');
+    const studyCardArea = document.getElementById('studyCardArea');
+    const studyStage = document.getElementById('studyStage');
+    const reviewBadge = document.getElementById('reviewBadge');
+    const categoryLabel = document.getElementById('categoryLabel');
+    const cueList = document.getElementById('cueList');
+    const answerSlot = document.getElementById('answerSlot');
+    const answerPlaceholder = document.getElementById('answerPlaceholder');
+    const answerWord = document.getElementById('answerWord');
+    const thumbDock = document.getElementById('thumbDock');
+
+    const summaryArea = document.getElementById('summaryArea');
+    const summaryTitle = document.getElementById('summaryTitle');
+    const summaryDeck = document.getElementById('summaryDeck');
+    const summaryCorrect = document.getElementById('summaryCorrect');
+    const summaryMissed = document.getElementById('summaryMissed');
+    const summaryActions = document.getElementById('summaryActions');
+
+    const backdrop = document.getElementById('backdrop');
+    const settingsDrawer = document.getElementById('settingsDrawer');
+    const openSettingsBtn = document.getElementById('openSettings');
+    const closeSettingsBtn = document.getElementById('closeSettings');
+    const themeDarkBtn = document.getElementById('themeDarkBtn');
+    const themeLightBtn = document.getElementById('themeLightBtn');
+    const optPalette1Btn = document.getElementById('optPalette1Btn');
+    const optPalette2Btn = document.getElementById('optPalette2Btn');
+    const wordColorSwatches = document.getElementById('wordColorSwatches');
+    const orderGroup = document.getElementById('orderGroup');
+    const retryGroup = document.getElementById('retryGroup');
+    const cueSizeSlider = document.getElementById('cueSizeSlider');
+    const cueSizeVal = document.getElementById('cueSizeVal');
+    const wordSizeSlider = document.getElementById('wordSizeSlider');
+    const wordSizeVal = document.getElementById('wordSizeVal');
+    const topbarToggleRow = document.getElementById('topbarToggleRow');
+    const topbarSwitch = document.getElementById('topbarSwitch');
+    const categoryToggleRow = document.getElementById('categoryToggleRow');
+    const categorySwitch = document.getElementById('categorySwitch');
+    const firstLetterToggleRow = document.getElementById('firstLetterToggleRow');
+    const firstLetterSwitch = document.getElementById('firstLetterSwitch');
+    const resetDeckBtn = document.getElementById('resetDeckBtn');
+
+    const folderModal = document.getElementById('folderModal');
+    const folderModalTitle = document.getElementById('folderModalTitle');
+    const folderNameInput = document.getElementById('folderNameInput');
+    const folderModalCancel = document.getElementById('folderModalCancel');
+    const folderModalSave = document.getElementById('folderModalSave');
+
+    const moveModal = document.getElementById('moveModal');
+    const moveFolderList = document.getElementById('moveFolderList');
+    const moveModalCancel = document.getElementById('moveModalCancel');
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================================
+    //  UTILIDADES
+    // =========================================================================
+    function loadJSON(key, fallback, mergeObj = false) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return mergeObj ? { ...fallback } : fallback;
+        const parsed = JSON.parse(raw);
+        return mergeObj ? { ...fallback, ...parsed } : parsed;
+      } catch {
+        return mergeObj ? { ...fallback } : fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    function uid(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function extractTitleFromMarkdown(md, fallbackName) {
+      const lines = String(md || '').split(/\r?\n/);
+      for (const line of lines) {
+        const m = line.match(/^#\s+(.+)$/);
+        if (m) return m[1].trim();
+      }
+      return String(fallbackName || 'Mazo sin título').replace(/\.(md|markdown|txt)$/i, '').trim();
+    }
+
+    // =========================================================================
+    //  PARSER MARKDOWN: - **palabra** [categoria] :: pista 1 | pista 2 | pista 3
+    // =========================================================================
+    function parseSynonymDeck(md) {
+      const cards = [];
+      const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#') || /^---+$/.test(line)) continue;
+        const sepIdx = line.indexOf('::');
+        if (sepIdx === -1) continue;
+
+        let left = line.slice(0, sepIdx).trim();
+        const right = line.slice(sepIdx + 2).trim();
+        if (!left || !right) continue;
+
+        // Quitar viñeta inicial opcional (- , * , • )
+        left = left.replace(/^[-*•]\s+/, '').trim();
+
+        // Extraer categoría opcional [verbo]
+        let category = '';
+        const catMatch = left.match(/\[([^\]]+)\]\s*$/);
+        if (catMatch) {
+          category = catMatch[1].trim();
+          left = left.slice(0, catMatch.index).trim();
+        }
+
+        // Quitar **negrita** o *cursiva* alrededor de la palabra
+        const word = left.replace(/^\*\*|\*\*$/g, '').replace(/^\*|\*$/g, '').trim();
+        const cues = right.split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
+        if (!word || !cues.length) continue;
+
+        cards.push({ word, category, cues });
+      }
+      return cards;
+    }
+
+    function getAllDocs() {
+      const ghVisible = remoteDocs.filter(d => !hiddenGhIds.includes(d.id)).map(d => ({
+        ...d,
+        folderId: Object.prototype.hasOwnProperty.call(folderOverrides, d.id)
+          ? folderOverrides[d.id]
+          : (d.folderId || null)
+      }));
+      return [...ghVisible, ...localDocs];
+    }
+
+    function getDocById(id) {
+      return getAllDocs().find(d => d.id === id) || null;
+    }
+
+    function getValidSession(docId, totalCards) {
+      const s = progressMap[docId];
+      if (!s || !Array.isArray(s.queue) || s.total !== totalCards) return null;
+      const validIdx = (i) => Number.isInteger(i) && i >= 0 && i < totalCards;
+      const queue = s.queue.filter(validIdx);
+      if (!queue.length) return null;
+      const pos = Number.isInteger(s.pos) ? Math.max(0, Math.min(s.pos, queue.length)) : 0;
+      const correct = Array.isArray(s.correct) ? s.correct.filter(validIdx) : [];
+      const missed = Array.isArray(s.missed) ? s.missed.filter(validIdx) : [];
+      const mode = s.mode === 'review' ? 'review' : 'full';
+      return { queue, pos, correct, missed, total: totalCards, mode };
+    }
+
+    function createSession(totalCards, mode = 'full', subset = null) {
+      let indices;
+      if (Array.isArray(subset) && subset.length) {
+        indices = subset.slice();
+      } else {
+        indices = Array.from({ length: totalCards }, (_, i) => i);
+      }
+      const queue = settings.order === 'seq' ? indices : shuffle(indices);
+      return {
+        queue,
+        pos: 0,
+        correct: [],
+        missed: [],
+        total: totalCards,
+        mode
+      };
+    }
+
+    function saveSession(docId, sess) {
+      progressMap[docId] = {
+        queue: sess.queue,
+        pos: sess.pos,
+        correct: sess.correct,
+        missed: sess.missed,
+        total: sess.total,
+        mode: sess.mode
+      };
+      saveJSON(STORE_PROGRESS_KEY, progressMap);
+    }
+
+    // =========================================================================
+    //  AJUSTES
+    // =========================================================================
+    function applySettings() {
+      const isLight = settings.theme === 'light';
+      document.body.classList.toggle('light', isLight);
+      themeColorMeta.setAttribute('content', isLight ? '#f6f7fb' : '#090b10');
+      themeDarkBtn.classList.toggle('active', !isLight);
+      themeLightBtn.classList.toggle('active', isLight);
+
+      const isPal2 = Number(settings.optPalette) === 2;
+      document.body.classList.toggle('opt-palette-2', isPal2);
+      optPalette1Btn.classList.toggle('active', !isPal2);
+      optPalette2Btn.classList.toggle('active', isPal2);
+
+      const colorKey = Object.prototype.hasOwnProperty.call(WORD_COLORS, settings.wordColor)
+        ? settings.wordColor
+        : 'yellow';
+      const colorDef = WORD_COLORS[colorKey];
+      document.body.style.setProperty('--word-color', isLight ? colorDef.light : colorDef.dark);
+      wordColorSwatches.querySelectorAll('.color-swatch').forEach(btn => {
+        const k = btn.dataset.color;
+        const def = WORD_COLORS[k];
+        if (def) btn.style.backgroundColor = isLight ? def.light : def.dark;
+        btn.classList.toggle('active', k === colorKey);
+      });
+
+      const orderVal = settings.order === 'seq' ? 'seq' : 'random';
+      settings.order = orderVal;
+      orderGroup.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.order === orderVal);
+      });
+
+      const retryVal = settings.retryMode === 'inline' ? 'inline' : 'end';
+      settings.retryMode = retryVal;
+      retryGroup.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.retry === retryVal);
+      });
+
+      document.documentElement.style.setProperty('--cue-size', `${settings.cueSize}px`);
+      document.documentElement.style.setProperty('--word-size', `${settings.wordSize}px`);
+
+      cueSizeSlider.value = String(settings.cueSize);
+      cueSizeVal.textContent = `${settings.cueSize} px`;
+      wordSizeSlider.value = String(settings.wordSize);
+      wordSizeVal.textContent = `${settings.wordSize} px`;
+
+      topbarSwitch.classList.toggle('on', !!settings.showTopbar);
+      topbarToggleRow.setAttribute('aria-checked', String(!!settings.showTopbar));
+      studyView.classList.toggle('show-topbar', !!settings.showTopbar);
+
+      categorySwitch.classList.toggle('on', !!settings.showCategory);
+      categoryToggleRow.setAttribute('aria-checked', String(!!settings.showCategory));
+
+      firstLetterSwitch.classList.toggle('on', !!settings.showFirstLetter);
+      firstLetterToggleRow.setAttribute('aria-checked', String(!!settings.showFirstLetter));
+
+      resetDeckBtn.classList.toggle('view-hidden', currentView !== 'study' || !activeDoc);
+    }
+
+    function openSettingsDrawer() {
+      closeFolderPopover();
+      resetDeckBtn.classList.toggle('view-hidden', currentView !== 'study' || !activeDoc);
+      settingsDrawer.classList.add('open');
+      settingsDrawer.setAttribute('aria-hidden', 'false');
+      backdrop.classList.add('open');
+    }
+
+    function closeSettingsDrawer() {
+      settingsDrawer.classList.remove('open');
+      settingsDrawer.setAttribute('aria-hidden', 'true');
+      backdrop.classList.remove('open');
+    }
+
+    openSettingsBtn.addEventListener('click', openSettingsDrawer);
+    studySettingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openSettingsDrawer();
+    });
+    closeSettingsBtn.addEventListener('click', closeSettingsDrawer);
+    backdrop.addEventListener('click', closeSettingsDrawer);
+
+    themeDarkBtn.addEventListener('click', () => {
+      settings.theme = 'dark';
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+    themeLightBtn.addEventListener('click', () => {
+      settings.theme = 'light';
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    optPalette1Btn.addEventListener('click', () => {
+      settings.optPalette = 1;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+    optPalette2Btn.addEventListener('click', () => {
+      settings.optPalette = 2;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    wordColorSwatches.addEventListener('click', (e) => {
+      const btn = e.target.closest('.color-swatch');
+      if (!btn) return;
+      const key = btn.dataset.color;
+      if (!Object.prototype.hasOwnProperty.call(WORD_COLORS, key)) return;
+      settings.wordColor = key;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    orderGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      const val = btn.dataset.order;
+      if (val !== 'random' && val !== 'seq') return;
+      settings.order = val;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+      showToast(val === 'random' ? 'Se aplicará al reiniciar o abrir un mazo nuevo' : 'Orden secuencial para la próxima ronda');
+    });
+
+    retryGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      const val = btn.dataset.retry;
+      if (val !== 'end' && val !== 'inline') return;
+      settings.retryMode = val;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    cueSizeSlider.addEventListener('input', () => {
+      settings.cueSize = Number(cueSizeSlider.value);
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    wordSizeSlider.addEventListener('input', () => {
+      settings.wordSize = Number(wordSizeSlider.value);
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    function toggleTopbar() {
+      settings.showTopbar = !settings.showTopbar;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+      if (currentView === 'study' && activeDoc) updateTopbar();
+    }
+    topbarToggleRow.addEventListener('click', toggleTopbar);
+    topbarToggleRow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTopbar(); }
+    });
+
+    function toggleCategory() {
+      settings.showCategory = !settings.showCategory;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+      if (currentView === 'study' && activeDoc) renderStudyCard();
+    }
+    categoryToggleRow.addEventListener('click', toggleCategory);
+    categoryToggleRow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCategory(); }
+    });
+
+    function toggleFirstLetter() {
+      settings.showFirstLetter = !settings.showFirstLetter;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+      if (currentView === 'study' && activeDoc) renderStudyCard();
+    }
+    firstLetterToggleRow.addEventListener('click', toggleFirstLetter);
+    firstLetterToggleRow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFirstLetter(); }
+    });
+
+    resetDeckBtn.addEventListener('click', () => {
+      if (!activeDoc) return;
+      closeSettingsDrawer();
+      startFreshSession('full');
+    });
+
+    // =========================================================================
+    //  BIBLIOTECA (REMOTO GITHUB + LOCAL + CARPETAS)
+    // =========================================================================
+    async function loadRemoteLibrary() {
+      try {
+        const res = await fetch('./mazos/index.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const list = await res.json();
+        if (!Array.isArray(list)) throw new Error('Formato inválido');
+
+        const loaded = [];
+        for (const entry of list) {
+          try {
+            const tr = await fetch(entry.file, { cache: 'no-store' });
+            if (!tr.ok) continue;
+            const content = await tr.text();
+            let folderId = null;
+            if (entry.folder) {
+              let existing = folders.find(f => f.name.toLowerCase() === entry.folder.toLowerCase() && !f.parentId);
+              if (!existing) {
+                existing = { id: uid('fld'), name: entry.folder, parentId: null };
+                folders.push(existing);
+                saveJSON(STORE_FOLDERS_KEY, folders);
+              }
+              folderId = existing.id;
+            }
+            loaded.push({
+              id: entry.id,
+              name: entry.name || extractTitleFromMarkdown(content, entry.file),
+              content,
+              cardCount: parseSynonymDeck(content).length,
+              folderId,
+              builtin: true
+            });
+          } catch {}
+        }
+        if (loaded.length) {
+          remoteDocs = loaded;
+        } else {
+          throw new Error('Sin mazos remotos');
+        }
+      } catch {
+        remoteDocs = [{
+          id: 'gh_muestra-verbos',
+          name: 'Muestra: Verbos argumentativos',
+          content: FALLBACK_SAMPLE_MD,
+          cardCount: parseSynonymDeck(FALLBACK_SAMPLE_MD).length,
+          folderId: null,
+          builtin: true
+        }];
+      }
+      renderHomeList();
+    }
+
+    function getFolderPath(folderId) {
+      const path = [];
+      let cur = folders.find(f => f.id === folderId);
+      const seen = new Set();
+      while (cur && !seen.has(cur.id)) {
+        seen.add(cur.id);
+        path.unshift(cur);
+        cur = cur.parentId ? folders.find(f => f.id === cur.parentId) : null;
+      }
+      return path;
+    }
+
+    function countDocsInSubtree(folderId) {
+      const childIds = folders.filter(f => f.parentId === folderId).map(f => f.id);
+      const direct = getAllDocs().filter(d => d.folderId === folderId).length;
+      return direct + childIds.reduce((sum, cid) => sum + countDocsInSubtree(cid), 0);
+    }
+
+    function closeFolderPopover() {
+      folderMenuWrap.classList.remove('open');
+      folderMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    folderMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !folderMenuWrap.classList.contains('open');
+      folderMenuWrap.classList.toggle('open', open);
+      folderMenuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!folderMenuWrap.contains(e.target)) closeFolderPopover();
+    });
+
+    function renderHomeList() {
+      const isRoot = !currentFolderId;
+      homeHeader.classList.toggle('is-root', isRoot);
+      rootHero.classList.toggle('view-hidden', !isRoot);
+      folderMenuWrap.classList.toggle('view-hidden', isRoot);
+      folderBreadcrumb.classList.toggle('view-hidden', isRoot);
+
+      if (isRoot) {
+        homeTitle.textContent = 'Sinónimos';
+      } else {
+        const cur = folders.find(f => f.id === currentFolderId);
+        if (!cur) {
+          currentFolderId = null;
+          renderHomeList();
+          return;
+        }
+        homeTitle.textContent = cur.name;
+        const path = getFolderPath(currentFolderId);
+        folderBreadcrumb.innerHTML = '';
+        const rootBtn = document.createElement('button');
+        rootBtn.type = 'button';
+        rootBtn.className = 'crumb-btn';
+        rootBtn.textContent = 'Inicio';
+        rootBtn.addEventListener('click', () => {
+          animateFolderChange('back', () => {
+            lastFolderId = currentFolderId;
+            currentFolderId = null;
+          });
+        });
+        folderBreadcrumb.appendChild(rootBtn);
+        path.forEach((f, i) => {
+          const sep = document.createElement('span');
+          sep.textContent = '›';
+          folderBreadcrumb.appendChild(sep);
+          if (i === path.length - 1) {
+            const sp = document.createElement('span');
+            sp.className = 'crumb-current';
+            sp.textContent = f.name;
+            folderBreadcrumb.appendChild(sp);
+          } else {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'crumb-btn';
+            b.textContent = f.name;
+            b.addEventListener('click', () => {
+              animateFolderChange('back', () => {
+                lastFolderId = currentFolderId;
+                currentFolderId = f.id;
+              });
+            });
+            folderBreadcrumb.appendChild(b);
+          }
+        });
+      }
+
+      const subFolders = folders.filter(f => (f.parentId || null) === (currentFolderId || null));
+      const docsHere = getAllDocs().filter(d => (d.folderId || null) === (currentFolderId || null));
+
+      deckList.innerHTML = '';
+
+      if (!subFolders.length && !docsHere.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = isRoot
+          ? 'Todavía no hay mazos. Cargá un archivo .md para empezar.'
+          : 'Esta carpeta está vacía.';
+        deckList.appendChild(empty);
+        return;
+      }
+
+      for (const fld of subFolders) {
+        const row = document.createElement('div');
+        row.className = 'folder-row';
+        const cnt = countDocsInSubtree(fld.id);
+        row.innerHTML = `
+          <div class="folder-left">
+            <svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <div class="folder-name">${escapeHtml(fld.name)}</div>
+          </div>
+          <div class="folder-meta">
+            <span>${cnt}</span>
+            <span>›</span>
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          animateFolderChange('forward', () => {
+            lastFolderId = fld.id;
+            currentFolderId = fld.id;
+          });
+        });
+        deckList.appendChild(row);
+      }
+
+      for (const doc of docsHere) {
+        const total = Number.isInteger(doc.cardCount) ? doc.cardCount : parseSynonymDeck(doc.content).length;
+        const sess = getValidSession(doc.id, total);
+        let metaText = total === 0 ? 'Sin entradas válidas' : `${total} palabras`;
+        if (sess && total > 0) {
+          if (sess.pos >= sess.queue.length) {
+            metaText = sess.missed.length > 0
+              ? `${total} palabras · ${sess.missed.length} pendientes`
+              : `${total} palabras · completado`;
+          } else if (sess.pos > 0 || sess.mode === 'review') {
+            const prefix = sess.mode === 'review' ? 'repaso ' : '';
+            metaText = `${total} palabras · ${prefix}${sess.pos}/${sess.queue.length}`;
+          }
+        }
+
+        const item = document.createElement('div');
+        item.className = 'deck-item' + (doc.id === activeDocId ? ' active' : '');
+        item.innerHTML = `
+          <div class="deck-info">
+            <div class="deck-name">${escapeHtml(doc.name)}</div>
+            <div class="deck-meta">${escapeHtml(metaText)}</div>
+          </div>
+          <div class="deck-actions">
+            <button type="button" class="btn-mini" data-action="move">Mover</button>
+            <button type="button" class="btn-mini btn-del" data-action="del">Borrar</button>
+          </div>
+        `;
+        item.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (btn) {
+            e.stopPropagation();
+            if (btn.dataset.action === 'move') openMoveModal(doc.id);
+            if (btn.dataset.action === 'del') deleteDoc(doc);
+            return;
+          }
+          openDoc(doc.id, true);
+        });
+        deckList.appendChild(item);
+      }
+    }
+
+    function deleteDoc(doc) {
+      if (!confirm(`¿Quitar "${doc.name}" de la lista?`)) return;
+      if (doc.builtin) {
+        if (!hiddenGhIds.includes(doc.id)) hiddenGhIds.push(doc.id);
+        saveJSON(STORE_HIDDEN_GH_KEY, hiddenGhIds);
+      } else {
+        localDocs = localDocs.filter(d => d.id !== doc.id);
+        saveJSON(STORE_DOCS_KEY, localDocs);
+      }
+      if (activeDocId === doc.id) {
+        activeDocId = null;
+        activeDoc = null;
+        session = null;
+        localStorage.removeItem(STORE_LAST_DOC_KEY);
+      }
+      renderHomeList();
+    }
+
+    function openFolderModal(mode) {
+      closeFolderPopover();
+      folderModalMode = mode;
+      if (mode === 'rename') {
+        const cur = folders.find(f => f.id === currentFolderId);
+        if (!cur) return;
+        folderModalTitle.textContent = 'Renombrar carpeta';
+        folderNameInput.value = cur.name;
+      } else {
+        folderModalTitle.textContent = 'Nueva carpeta';
+        folderNameInput.value = '';
+      }
+      folderModal.classList.add('open');
+      setTimeout(() => folderNameInput.focus(), 60);
+    }
+
+    function closeFolderModal() {
+      folderModal.classList.remove('open');
+    }
+
+    newFolderBtn.addEventListener('click', () => openFolderModal('create'));
+    folderRenameBtn.addEventListener('click', () => openFolderModal('rename'));
+    folderModalCancel.addEventListener('click', closeFolderModal);
+    folderModal.addEventListener('click', (e) => { if (e.target === folderModal) closeFolderModal(); });
+
+    function saveFolderModal() {
+      const name = folderNameInput.value.trim();
+      if (!name) return;
+      if (folderModalMode === 'rename') {
+        const cur = folders.find(f => f.id === currentFolderId);
+        if (cur) cur.name = name;
+      } else {
+        folders.push({ id: uid('fld'), name, parentId: currentFolderId || null });
+      }
+      saveJSON(STORE_FOLDERS_KEY, folders);
+      closeFolderModal();
+      renderHomeList();
+    }
+
+    folderModalSave.addEventListener('click', saveFolderModal);
+    folderNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveFolderModal();
+      if (e.key === 'Escape') closeFolderModal();
+    });
+
+    folderDeleteBtn.addEventListener('click', () => {
+      closeFolderPopover();
+      const cur = folders.find(f => f.id === currentFolderId);
+      if (!cur) return;
+      if (!confirm(`¿Borrar la carpeta "${cur.name}"? Los mazos dentro volverán al nivel anterior.`)) return;
+      const parentId = cur.parentId || null;
+      folders.forEach(f => { if (f.parentId === cur.id) f.parentId = parentId; });
+      localDocs.forEach(d => { if (d.folderId === cur.id) d.folderId = parentId; });
+      saveJSON(STORE_DOCS_KEY, localDocs);
+      remoteDocs.forEach(d => {
+        const effective = Object.prototype.hasOwnProperty.call(folderOverrides, d.id)
+          ? folderOverrides[d.id]
+          : d.folderId;
+        if (effective === cur.id) folderOverrides[d.id] = parentId;
+      });
+      saveJSON(STORE_FOLDER_OVERRIDES_KEY, folderOverrides);
+      folders = folders.filter(f => f.id !== cur.id);
+      saveJSON(STORE_FOLDERS_KEY, folders);
+      animateFolderChange('back', () => {
+        lastFolderId = null;
+        currentFolderId = parentId;
+      });
+    });
+
+    function openMoveModal(docId) {
+      const doc = getDocById(docId);
+      if (!doc) return;
+      moveFolderList.innerHTML = '';
+
+      const options = [{ id: null, label: 'Inicio (raíz)' }];
+      function appendTree(parentId, depth) {
+        const children = folders.filter(f => (f.parentId || null) === parentId);
+        for (const c of children) {
+          options.push({ id: c.id, label: `${'— '.repeat(depth)}${c.name}` });
+          appendTree(c.id, depth + 1);
+        }
+      }
+      appendTree(null, 0);
+
+      for (const opt of options) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'modal-list-item' + ((doc.folderId || null) === opt.id ? ' is-current' : '');
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+          if (doc.builtin) {
+            folderOverrides[doc.id] = opt.id;
+            saveJSON(STORE_FOLDER_OVERRIDES_KEY, folderOverrides);
+          } else {
+            const target = localDocs.find(d => d.id === doc.id);
+            if (target) target.folderId = opt.id;
+            saveJSON(STORE_DOCS_KEY, localDocs);
+          }
+          moveModal.classList.remove('open');
+          renderHomeList();
+        });
+        moveFolderList.appendChild(btn);
+      }
+      moveModal.classList.add('open');
+    }
+
+    moveModalCancel.addEventListener('click', () => moveModal.classList.remove('open'));
+    moveModal.addEventListener('click', (e) => { if (e.target === moveModal) moveModal.classList.remove('open'); });
+
+    function importMarkdownText(name, content) {
+      const cleanName = extractTitleFromMarkdown(content, name);
+      const cards = parseSynonymDeck(content);
+      const doc = {
+        id: uid('loc'),
+        name: cleanName,
+        content,
+        cardCount: cards.length,
+        folderId: currentFolderId || null,
+        builtin: false
+      };
+      localDocs.unshift(doc);
+      saveJSON(STORE_DOCS_KEY, localDocs);
+      renderHomeList();
+      showToast(cards.length ? `Cargado: ${cleanName} (${cards.length})` : `Cargado sin entradas válidas`);
+      return doc;
+    }
+
+    mdFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        importMarkdownText(file.name, text);
+      } catch {
+        showToast('No se pudo leer el archivo');
+      } finally {
+        mdFileInput.value = '';
+      }
+    });
+
+    // =========================================================================
+    //  PRÁCTICA: SINÓNIMOS + AUTOCORRECCIÓN
+    // =========================================================================
+    function openDoc(docId, animate = true) {
+      const doc = getDocById(docId);
+      if (!doc) return;
+      const cards = parseSynonymDeck(doc.content);
+      if (!cards.length) {
+        showToast('Este archivo no tiene entradas con formato palabra :: pistas');
+        return;
+      }
+
+      activeDocId = doc.id;
+      activeDoc = doc;
+      activeCards = cards;
+      localStorage.setItem(STORE_LAST_DOC_KEY, doc.id);
+
+      const saved = getValidSession(doc.id, cards.length);
+      session = saved || createSession(cards.length, 'full');
+      if (!saved) saveSession(doc.id, session);
+
+      isRevealed = false;
+      renderStudyCard();
+      updateTopbar();
+      showStudyView(animate);
+    }
+
+    function startFreshSession(mode = 'full', subset = null) {
+      if (!activeDoc || !activeCards.length) return;
+      session = createSession(activeCards.length, mode, subset);
+      saveSession(activeDoc.id, session);
+      isRevealed = false;
+      renderStudyCard();
+      updateTopbar();
+    }
+
+    function updateTopbar() {
+      if (!activeDoc || !session) return;
+      topbarTitle.textContent = activeDoc.name;
+      const qLen = session.queue.length;
+      const done = Math.min(session.pos, qLen);
+      const currentNum = done < qLen ? done + 1 : qLen;
+      topbarStats.textContent = `${currentNum} / ${qLen}`;
+      topbarFill.style.width = qLen > 0 ? `${Math.round((done / qLen) * 100)}%` : '0%';
+    }
+
+    function renderStudyCard() {
+      if (!activeDoc || !session) return;
+
+      if (session.pos >= session.queue.length) {
+        renderSummary();
+        return;
+      }
+
+      studyCardArea.classList.remove('view-hidden');
+      summaryArea.classList.add('view-hidden');
+
+      const cardIdx = session.queue[session.pos];
+      const card = activeCards[cardIdx];
+      if (!card) {
+        renderSummary();
+        return;
+      }
+
+      reviewBadge.classList.toggle('view-hidden', session.mode !== 'review');
+
+      if (settings.showCategory && card.category) {
+        categoryLabel.textContent = card.category;
+        categoryLabel.style.visibility = 'visible';
+      } else {
+        categoryLabel.textContent = '';
+        categoryLabel.style.visibility = 'hidden';
+      }
+
+      cueList.innerHTML = '';
+      card.cues.forEach(cue => {
+        const div = document.createElement('div');
+        div.className = 'cue-item';
+        div.textContent = cue;
+        cueList.appendChild(div);
+      });
+
+      if (isRevealed) {
+        answerSlot.classList.add('is-revealed');
+        answerPlaceholder.classList.add('view-hidden');
+        answerWord.textContent = card.word;
+        answerWord.classList.remove('view-hidden');
+      } else {
+        answerSlot.classList.remove('is-revealed');
+        answerWord.classList.add('view-hidden');
+        answerPlaceholder.classList.remove('view-hidden');
+        if (settings.showFirstLetter) {
+          const initial = card.word.charAt(0);
+          answerPlaceholder.textContent = `${initial}…`;
+        } else {
+          answerPlaceholder.innerHTML = '<span class="answer-line"></span>';
+        }
+      }
+
+      thumbDock.innerHTML = '';
+      if (!isRevealed) {
+        const revealBtn = document.createElement('button');
+        revealBtn.type = 'button';
+        revealBtn.className = 'btn-reveal';
+        revealBtn.textContent = 'Ver palabra';
+        revealBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          revealCurrentWord();
+        });
+        thumbDock.appendChild(revealBtn);
+      } else {
+        const prompt = document.createElement('div');
+        prompt.className = 'dock-prompt';
+        prompt.textContent = '¿Acertaste?';
+        thumbDock.appendChild(prompt);
+
+        const yesBtn = document.createElement('button');
+        yesBtn.type = 'button';
+        yesBtn.className = 'btn-judge is-yes';
+        yesBtn.textContent = 'Sí, acerté';
+        yesBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          judgeCurrentWord(true);
+        });
+        thumbDock.appendChild(yesBtn);
+
+        const noBtn = document.createElement('button');
+        noBtn.type = 'button';
+        noBtn.className = 'btn-judge is-no';
+        noBtn.textContent = 'No acerté';
+        noBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          judgeCurrentWord(false);
+        });
+        thumbDock.appendChild(noBtn);
+      }
+    }
+
+    function renderSummary() {
+      studyCardArea.classList.add('view-hidden');
+      summaryArea.classList.remove('view-hidden');
+
+      const correctCount = session.correct.length;
+      const missedCount = session.missed.length;
+      summaryTitle.textContent = missedCount === 0 ? 'Mazo completado' : 'Ronda terminada';
+      summaryDeck.textContent = activeDoc.name;
+      summaryCorrect.textContent = String(correctCount);
+      summaryMissed.textContent = String(missedCount);
+
+      summaryActions.innerHTML = '';
+      if (missedCount > 0) {
+        const reviewBtn = document.createElement('button');
+        reviewBtn.type = 'button';
+        reviewBtn.className = 'btn-summary is-primary';
+        reviewBtn.textContent = `Repasar pendientes (${missedCount})`;
+        reviewBtn.addEventListener('click', () => {
+          startFreshSession('review', session.missed);
+        });
+        summaryActions.appendChild(reviewBtn);
+      }
+
+      const restartBtn = document.createElement('button');
+      restartBtn.type = 'button';
+      restartBtn.className = missedCount > 0 ? 'btn-summary' : 'btn-summary is-primary';
+      restartBtn.textContent = 'Repetir mazo';
+      restartBtn.addEventListener('click', () => startFreshSession('full'));
+      summaryActions.appendChild(restartBtn);
+
+      const homeBtn = document.createElement('button');
+      homeBtn.type = 'button';
+      homeBtn.className = 'btn-summary';
+      homeBtn.textContent = 'Volver al inicio';
+      homeBtn.addEventListener('click', () => showHomeView(true));
+      summaryActions.appendChild(homeBtn);
+
+      updateTopbar();
+    }
+
+    function revealCurrentWord() {
+      if (!activeDoc || !session || session.pos >= session.queue.length || isRevealed) return;
+      isRevealed = true;
+      renderStudyCard();
+    }
+
+    function judgeCurrentWord(didHit) {
+      if (!activeDoc || !session || session.pos >= session.queue.length || !isRevealed) return;
+      const cardIdx = session.queue[session.pos];
+
+      if (didHit) {
+        if (!session.correct.includes(cardIdx)) session.correct.push(cardIdx);
+        session.missed = session.missed.filter(i => i !== cardIdx);
+      } else {
+        if (settings.retryMode === 'inline') {
+          const offset = 3 + Math.floor(Math.random() * 3); // 3 a 5 tarjetas más adelante
+          const insertAt = Math.min(session.queue.length, session.pos + 1 + offset);
+          session.queue.splice(insertAt, 0, cardIdx);
+        } else {
+          if (!session.missed.includes(cardIdx)) session.missed.push(cardIdx);
+        }
+      }
+
+      session.pos += 1;
+      isRevealed = false;
+      saveSession(activeDoc.id, session);
+      renderStudyCard();
+      updateTopbar();
+    }
+
+    studyStage.addEventListener('click', () => {
+      if (suppressNextClick || settingsDrawer.classList.contains('open')) return;
+      if (!isRevealed) revealCurrentWord();
+    });
+
+    topbarBackBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showHomeView(true);
+    });
+
+    // =========================================================================
+    //  TRANSICIONES DE VISTA Y GESTOS TÁCTILES (FIEL A FLASHCARDS / VOCABULARIO)
+    // =========================================================================
+    function showHomeView(fromSwipe = false) {
+      currentView = 'home';
+      studyView.classList.add('view-hidden');
+      homeView.classList.remove('view-hidden');
+      if (fromSwipe) {
+        homeView.classList.add('slide-in-prep-left');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            homeView.classList.remove('slide-in-prep-left');
+          });
+        });
+      }
+      renderHomeList();
+      applySettings();
+    }
+
+    function showStudyView(fromSwipe = false) {
+      currentView = 'study';
+      homeView.classList.add('view-hidden');
+      studyView.classList.remove('view-hidden');
+      if (fromSwipe) {
+        studyView.classList.add('slide-in-prep-right');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            studyView.classList.remove('slide-in-prep-right');
+          });
+        });
+      }
+      applySettings();
+    }
+
+    function animateFolderChange(direction, updateFn) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      const outCls = direction === 'back' ? 'slide-out-right' : 'slide-out-left';
+      const prepCls = direction === 'back' ? 'slide-in-prep-left' : 'slide-in-prep-right';
+      homeView.classList.add(outCls);
+      setTimeout(() => {
+        updateFn();
+        homeView.classList.remove(outCls);
+        homeView.classList.add(prepCls);
+        renderHomeList();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            homeView.classList.remove(prepCls);
+            setTimeout(() => { isTransitioning = false; }, 190);
+          });
+        });
+      }, 150);
+    }
+
+    // Swipe → en práctica: arrastre 1:1 para volver al menú principal
+    let sTouchX = 0;
+    let sTouchY = 0;
+    let sLastX = 0;
+    let sLastTime = 0;
+    let sVx = 0;
+    let sDragMode = null;
+
+    studyView.addEventListener('touchstart', (e) => {
+      if (isTransitioning || settingsDrawer.classList.contains('open') || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      sTouchX = sLastX = t.clientX;
+      sTouchY = t.clientY;
+      sLastTime = Date.now();
+      sVx = 0;
+      sDragMode = null;
+    }, { passive: true });
+
+    studyView.addEventListener('touchmove', (e) => {
+      if (isTransitioning || settingsDrawer.classList.contains('open') || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - sTouchX;
+      const dy = t.clientY - sTouchY;
+      const now = Date.now();
+      const dt = Math.max(8, now - sLastTime);
+      sVx = 0.65 * ((t.clientX - sLastX) / dt) + 0.35 * sVx;
+      sLastX = t.clientX;
+      sLastTime = now;
+
+      if (sDragMode === null) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          sDragMode = 'home';
+          studyView.style.transition = 'none';
+        } else {
+          sDragMode = 'ignore';
+        }
+      }
+
+      if (sDragMode !== 'home') return;
+      e.preventDefault();
+      studyView.style.transform = `translateX(${Math.max(0, dx)}px)`;
+    }, { passive: false });
+
+    function finishStudySwipe(e) {
+      if (sDragMode !== 'home') {
+        sDragMode = null;
+        return;
+      }
+      suppressNextClick = true;
+      setTimeout(() => { suppressNextClick = false; }, 100);
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sTouchX;
+      const snapMs = 190;
+      isTransitioning = true;
+      studyView.style.transition = `transform ${snapMs}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+
+      const commit = dx > 75 || sVx > 0.4;
+      if (commit) {
+        studyView.style.transform = 'translateX(108%)';
+        setTimeout(() => {
+          studyView.style.transition = 'none';
+          studyView.style.transform = '';
+          void studyView.offsetWidth;
+          studyView.style.transition = '';
+          showHomeView(true);
+          sDragMode = null;
+          isTransitioning = false;
+        }, snapMs);
+      } else {
+        studyView.style.transform = 'translateX(0)';
+        setTimeout(() => {
+          studyView.style.transition = '';
+          studyView.style.transform = '';
+          sDragMode = null;
+          isTransitioning = false;
+        }, snapMs);
+      }
+    }
+
+    studyView.addEventListener('touchend', finishStudySwipe, { passive: true });
+    studyView.addEventListener('touchcancel', finishStudySwipe, { passive: true });
+
+    // Swipe → / ← en inicio
+    let hTouchX = 0;
+    let hTouchY = 0;
+
+    homeView.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      hTouchX = e.changedTouches[0].clientX;
+      hTouchY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    homeView.addEventListener('touchend', (e) => {
+      if (
+        isTransitioning ||
+        settingsDrawer.classList.contains('open') ||
+        folderModal.classList.contains('open') ||
+        moveModal.classList.contains('open')
+      ) return;
+      const dx = e.changedTouches[0].clientX - hTouchX;
+      const dy = e.changedTouches[0].clientY - hTouchY;
+      if (Math.abs(dx) <= 55 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+
+      if (dx > 0 && currentFolderId) {
+        animateFolderChange('back', () => {
+          lastFolderId = currentFolderId;
+          const cur = folders.find(f => f.id === currentFolderId);
+          currentFolderId = cur ? (cur.parentId || null) : null;
+        });
+        return;
+      }
+
+      if (dx < 0) {
+        if (!currentFolderId && lastFolderId && folders.some(f => f.id === lastFolderId)) {
+          animateFolderChange('forward', () => {
+            currentFolderId = lastFolderId;
+          });
+          return;
+        }
+        const targetId = activeDoc ? activeDoc.id : activeDocId;
+        if (targetId && getDocById(targetId)) {
+          isTransitioning = true;
+          homeView.classList.add('slide-out-left');
+          setTimeout(() => {
+            homeView.classList.remove('slide-out-left');
+            openDoc(targetId, true);
+            isTransitioning = false;
+          }, 160);
+        }
+      }
+    }, { passive: true });
+
+    // Atajos de teclado en PC
+    document.addEventListener('keydown', (e) => {
+      if (folderModal.classList.contains('open') || moveModal.classList.contains('open')) return;
+      if (settingsDrawer.classList.contains('open')) {
+        if (e.key === 'Escape') closeSettingsDrawer();
+        return;
+      }
+      if (currentView !== 'study' || !activeDoc || !session) return;
+      if (e.key === 'Escape') {
+        showHomeView(true);
+        return;
+      }
+      if (session.pos >= session.queue.length) return;
+      if (!isRevealed) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          revealCurrentWord();
+        }
+      } else {
+        if (e.key === '1' || e.key === 's' || e.key === 'S' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          judgeCurrentWord(true);
+        } else if (e.key === '2' || e.key === 'n' || e.key === 'N' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          judgeCurrentWord(false);
+        }
+      }
+    });
+
+    // =========================================================================
+    //  FILE HANDLERS & SHARE TARGET (ANDROID PWA)
+    // =========================================================================
+    async function checkSharedFile() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('load_shared') === '1' && 'caches' in window) {
+        try {
+          const cache = await caches.open('sinonimos-shared-files-v1');
+          const res = await cache.match('./shared-file');
+          if (res) {
+            const data = await res.json();
+            await cache.delete('./shared-file');
+            history.replaceState({}, '', './index.html');
+            if (data && data.text) {
+              const doc = importMarkdownText(data.name || 'Mazo compartido.md', data.text);
+              if (doc.cardCount > 0) openDoc(doc.id, false);
+            }
+          }
+        } catch {}
+      }
+    }
+
+    if ('launchQueue' in window) {
+      window.launchQueue.setConsumer(async (launchParams) => {
+        if (!launchParams.files || !launchParams.files.length) return;
+        for (const handle of launchParams.files) {
+          try {
+            const file = await handle.getFile();
+            const text = await file.text();
+            const doc = importMarkdownText(file.name, text);
+            if (doc.cardCount > 0) openDoc(doc.id, false);
+          } catch {}
+        }
+      });
+    }
+
+    // =========================================================================
+    //  INICIALIZACIÓN Y SERVICE WORKER
+    // =========================================================================
+    applySettings();
+    renderHomeList();
+    loadRemoteLibrary().then(() => checkSharedFile());
+
+    if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
