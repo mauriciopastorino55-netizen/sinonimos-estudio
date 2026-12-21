@@ -770,6 +770,11 @@
       line-height: 1.28;
       text-align: center;
       letter-spacing: -0.005em;
+      transition: opacity 0.2s ease;
+    }
+
+    .cue-list.is-faded .cue-item {
+      opacity: 0.45;
     }
 
     /* Bloque inmediatamente debajo de la palabra: pistas -> Sí / No en el mismo lugar exacto */
@@ -1413,7 +1418,20 @@
       </div>
     </div>
 
-    <div class="seg-group">
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Pausa al revelar</span>
+        <span id="holdVal">2.0 s</span>
+      </div>
+      <input type="range" id="holdSlider" min="0.6" max="5.0" step="0.2" value="2.0" />
+    </div>
+
+    <div class="toggle-row" id="selfCheckToggleRow" role="switch" aria-checked="false" tabindex="0">
+      <span>Validación (Sí / No)</span>
+      <div class="switch" id="selfCheckSwitch"></div>
+    </div>
+
+    <div class="seg-group" id="retryGroupWrap">
       <div class="slider-label"><span>Palabras no acertadas</span></div>
       <div class="seg-options-2" id="retryGroup" role="group" aria-label="Palabras no acertadas">
         <button type="button" class="seg-btn active" data-retry="end">Al final</button>
@@ -1517,6 +1535,8 @@
       optPalette: 1,
       wordColor: 'yellow',
       order: 'random',
+      selfCheck: false,
+      holdSec: 2.0,
       retryMode: 'end',
       cueSize: 20,
       wordSize: 32,
@@ -1540,6 +1560,8 @@
     let activeCards = [];      // [{ word, category, cues }]
     let session = null;        // { queue: number[], pos: number, correct: number[], missed: number[], total: number, mode: 'full'|'review', cueOrders: object }
     let isRevealed = false;
+    let revealedAt = 0;
+    let autoNextTimer = null;
     let currentView = 'home';  // 'home' | 'study'
     let isTransitioning = false;
     let suppressNextClick = false;
@@ -1593,6 +1615,11 @@
     const optPalette2Btn = document.getElementById('optPalette2Btn');
     const wordColorSwatches = document.getElementById('wordColorSwatches');
     const orderGroup = document.getElementById('orderGroup');
+    const holdSlider = document.getElementById('holdSlider');
+    const holdVal = document.getElementById('holdVal');
+    const selfCheckToggleRow = document.getElementById('selfCheckToggleRow');
+    const selfCheckSwitch = document.getElementById('selfCheckSwitch');
+    const retryGroupWrap = document.getElementById('retryGroupWrap');
     const retryGroup = document.getElementById('retryGroup');
     const cueSizeSlider = document.getElementById('cueSizeSlider');
     const cueSizeVal = document.getElementById('cueSizeVal');
@@ -1799,6 +1826,15 @@
         btn.classList.toggle('active', btn.dataset.order === orderVal);
       });
 
+      const holdNum = Math.max(0.6, Math.min(5.0, Number(settings.holdSec) || 2.0));
+      settings.holdSec = holdNum;
+      holdSlider.value = String(holdNum);
+      holdVal.textContent = `${holdNum.toFixed(1)} s`;
+
+      selfCheckSwitch.classList.toggle('on', !!settings.selfCheck);
+      selfCheckToggleRow.setAttribute('aria-checked', String(!!settings.selfCheck));
+      retryGroupWrap.classList.toggle('view-hidden', !settings.selfCheck);
+
       const retryVal = settings.retryMode === 'inline' ? 'inline' : 'end';
       settings.retryMode = retryVal;
       retryGroup.querySelectorAll('.seg-btn').forEach(btn => {
@@ -1889,6 +1925,29 @@
       saveJSON(STORE_SETTINGS_KEY, settings);
       applySettings();
       showToast(val === 'random' ? 'Se aplicará al reiniciar o abrir un mazo nuevo' : 'Orden secuencial para la próxima ronda');
+    });
+
+    holdSlider.addEventListener('input', () => {
+      settings.holdSec = Number(holdSlider.value);
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+    });
+
+    function toggleSelfCheck() {
+      clearAutoNextTimer();
+      settings.selfCheck = !settings.selfCheck;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+      if (currentView === 'study' && activeDoc && session && session.pos < session.queue.length) {
+        if (isRevealed && !settings.selfCheck) {
+          scheduleAutoNext();
+        }
+        renderStudyCard();
+      }
+    }
+    selfCheckToggleRow.addEventListener('click', toggleSelfCheck);
+    selfCheckToggleRow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSelfCheck(); }
     });
 
     retryGroup.addEventListener('click', (e) => {
@@ -2337,6 +2396,24 @@
     // =========================================================================
     //  PRÁCTICA: SINÓNIMOS + AUTOCORRECCIÓN
     // =========================================================================
+    function clearAutoNextTimer() {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+    }
+
+    function scheduleAutoNext() {
+      clearAutoNextTimer();
+      const ms = Math.max(400, Math.round((Number(settings.holdSec) || 2.0) * 1000));
+      autoNextTimer = setTimeout(() => {
+        autoNextTimer = null;
+        if (currentView === 'study' && isRevealed && !settings.selfCheck) {
+          judgeCurrentWord(true);
+        }
+      }, ms);
+    }
+
     function openDoc(docId, animate = true) {
       const doc = getDocById(docId);
       if (!doc) return;
@@ -2346,6 +2423,7 @@
         return;
       }
 
+      clearAutoNextTimer();
       activeDocId = doc.id;
       activeDoc = doc;
       activeCards = cards;
@@ -2363,6 +2441,7 @@
 
     function startFreshSession(mode = 'full', subset = null) {
       if (!activeDoc || !activeCards.length) return;
+      clearAutoNextTimer();
       session = createSession(activeCards.length, mode, subset);
       saveSession(activeDoc.id, session);
       isRevealed = false;
@@ -2421,9 +2500,9 @@
       }
 
       thumbDock.innerHTML = '';
-      if (!isRevealed) {
+      if (!isRevealed || !settings.selfCheck) {
         const list = document.createElement('div');
-        list.className = 'cue-list';
+        list.className = 'cue-list' + (isRevealed ? ' is-faded' : '');
         card.cues.forEach(cue => {
           const div = document.createElement('div');
           div.className = 'cue-item';
@@ -2502,11 +2581,16 @@
     function revealCurrentWord() {
       if (!activeDoc || !session || session.pos >= session.queue.length || isRevealed) return;
       isRevealed = true;
+      revealedAt = Date.now();
       renderStudyCard();
+      if (!settings.selfCheck) {
+        scheduleAutoNext();
+      }
     }
 
     function judgeCurrentWord(didHit) {
       if (!activeDoc || !session || session.pos >= session.queue.length || !isRevealed) return;
+      clearAutoNextTimer();
       const cardIdx = session.queue[session.pos];
 
       if (didHit) {
@@ -2531,7 +2615,14 @@
 
     studyCardArea.addEventListener('click', () => {
       if (suppressNextClick || settingsDrawer.classList.contains('open')) return;
-      if (!isRevealed) revealCurrentWord();
+      if (!isRevealed) {
+        revealCurrentWord();
+        return;
+      }
+      if (Date.now() - revealedAt < 100) return;
+      // Tanto en modo automático (avanzar antes) como con validación Sí/No activa,
+      // tocar cualquier parte de la pantalla equivale a Sí / siguiente (solo "No acerté" marca No)
+      judgeCurrentWord(true);
     });
 
     topbarBackBtn.addEventListener('click', (e) => {
@@ -2543,6 +2634,7 @@
     //  TRANSICIONES DE VISTA Y GESTOS TÁCTILES (FIEL A FLASHCARDS / VOCABULARIO)
     // =========================================================================
     function showHomeView(fromSwipe = false) {
+      clearAutoNextTimer();
       currentView = 'home';
       studyView.classList.add('view-hidden');
       homeView.classList.remove('view-hidden');
@@ -2744,8 +2836,13 @@
           e.preventDefault();
           revealCurrentWord();
         }
+      } else if (!settings.selfCheck) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          judgeCurrentWord(true);
+        }
       } else {
-        if (e.key === '1' || e.key === 's' || e.key === 'S' || e.key === 'ArrowRight') {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === '1' || e.key === 's' || e.key === 'S' || e.key === 'ArrowRight') {
           e.preventDefault();
           judgeCurrentWord(true);
         } else if (e.key === '2' || e.key === 'n' || e.key === 'N' || e.key === 'ArrowLeft') {
