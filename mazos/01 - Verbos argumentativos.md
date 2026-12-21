@@ -3,9 +3,9 @@
 ## Postular, matizar y articular argumentos
 
 - **aducir** [verbo] :: alegar | invocar :: La defensa suele {{aducir}} razones técnicas para frenar el debate.
-- **argüir** [verbo] :: argumentar | razonar :: Conviene {{argüir}} con datos verificables antes de cerrar la discusión.
+- **argüir** [verbo] :: argumentar | razonar :: Frente a esa objeción, suele {{argüir}} que la fuente es incompleta.
 - **esgrimir** [verbo] :: blandir | alegar :: No basta con {{esgrimir}} viejas citas para validar esa tesis.
-- **postular** [verbo] :: proponer | plantear :: El autor decide {{postular}} una ruptura radical entre ambos períodos.
+- **postular** [verbo] :: proponer | plantear :: A partir de esos datos cabe {{postular}} una ruptura entre ambos períodos.
 - **colegir** [verbo] :: deducir | inferir :: De ese silencio cabe {{colegir}} que la reforma generó resistencias.
 - **inferir** [verbo] :: deducir | concluir :: A partir de esas cartas se puede {{inferir}} su postura política.
 - **dirimir** [verbo] :: resolver | zanjar :: El jurado debió {{dirimir}} una polémica que llevaba meses abierta.
@@ -17,7 +17,7 @@
 - **acotar** [verbo] :: delimitar | restringir :: El investigador eligió {{acotar}} el corpus a tres revistas porteñas.
 - **circunscribir** [verbo] :: limitar | ceñir :: No podemos {{circunscribir}} el fenómeno a un solo grupo social.
 - **encuadrar** [verbo] :: enmarcar | situar :: Resulta útil {{encuadrar}} esa obra dentro del debate de posguerra.
-- **inscribir** [verbo] :: situar | encuadrar :: La crítica suele {{inscribir}} su prosa en la tradición ensayística local.
+- **inscribir** [verbo] :: insertar | ubicar :: La crítica suele {{inscribir}} su prosa en la tradición ensayística local.
 - **adscribir** [verbo] :: vincular | atribuir :: Sería apresurado {{adscribir}} el manifiesto a una sola escuela filosófica.
 - **subsumir** [verbo] :: englobar | incluir :: El ensayo evita {{subsumir}} casos singulares bajo una fórmula general.
 - **supeditar** [verbo] :: subordinar | condicionar :: Nunca quiso {{supeditar}} la escritura a las urgencias del mercado.
@@ -26,11 +26,11 @@
 ## Impugnar, tensionar y desplazar
 
 - **impugnar** [verbo] :: cuestionar | rechazar :: El artículo busca {{impugnar}} el consenso académico de las últimas décadas.
-- **objetar** [verbo] :: cuestionar | reprochar :: A esa lectura se le puede {{objetar}} una falta de contexto histórico.
+- **objetar** [verbo] :: cuestionar | oponer :: A esa lectura se le puede {{objetar}} una falta de contexto histórico.
 - **rebatir** [verbo] :: contradecir | replicar :: Dedica dos capítulos a {{rebatir}} las críticas de sus contemporáneos.
 - **refutar** [verbo] :: desmentir | rebatir :: Un solo archivo inédito bastó para {{refutar}} aquella versión oficial.
 - **socavar** [verbo] :: minar | debilitar :: Esa contradicción interna termina por {{socavar}} la autoridad del narrador.
-- **horadar** [verbo] :: perforar | taladrar :: La sospecha constante logra {{horadar}} incluso los pactos más firmes.
+- **horadar** [verbo] :: perforar | taladrar :: La ironía termina por {{horadar}} la aparente solidez del discurso.
 - **erosionar** [verbo] :: desgastar | corroer :: El abuso de consignas suele {{erosionar}} la fuerza crítica del lenguaje.
 - **desarticular** [verbo] :: desmontar | deshacer :: La parodia consigue {{desarticular}} los lugares comunes del discurso solemne.
 - **desactivar** [verbo] :: anular | neutralizar :: El prólogo intenta {{desactivar}} de antemano las lecturas más hostiles.
@@ -43,7 +43,7 @@
 - **soslayar** [verbo] :: esquivar | obviar :: Ningún análisis serio puede {{soslayar}} las condiciones materiales de edición.
 - **escamotear** [verbo] :: ocultar | sustraer :: El resumen parece {{escamotear}} el conflicto central del expediente.
 - **sortear** [verbo] :: esquivar | salvar :: La traducción tuvo que {{sortear}} varios juegos de palabras intraducibles.
-- **diferir** [verbo] :: postergar | posponer :: La editorial decidió {{diferir}} el lanzamiento hasta el próximo semestre.
+- **diferir** [verbo] :: divergir | discrepar :: Ambas ediciones pueden {{diferir}} en pasajes clave del prólogo.
 - **aplazar** [verbo] :: posponer | retrasar :: No conviene {{aplazar}} una revisión que ya lleva años pendiente.
 
 ## Transformar, producir sentido y operar sobre el texto o lo real
@@ -56,10 +56,10 @@
 - **desplazar** [verbo] :: trasladar | mover :: El ensayo consigue {{desplazar}} el foco desde el autor hacia el lector.
 - **condensar** [verbo] :: concentrar | comprimir :: Una sola metáfora logra {{condensar}} todo el argumento del capítulo.
 - **cifrar** [verbo] :: codificar | sintetizar :: El poeta elige {{cifrar}} su derrota en una imagen doméstica.
-- **sedimentar** [verbo] :: asentar | consolidar :: Esas prácticas tardaron décadas en {{sedimentar}} dentro del lenguaje jurídico.
+- **sedimentar** [verbo] :: asentar | consolidar :: Con el tiempo, esas lecturas llegan a {{sedimentar}} en sentido común.
 - **cristalizar** [verbo] :: cuajar | concretar :: El malestar difuso terminó por {{cristalizar}} en un manifiesto público.
-- **coagular** [verbo] :: cuajar | espesar :: En esa fórmula parecen {{coagular}} temores que venían circulando dispersos.
-- **decantar** [verbo] :: depurar | inclinar :: Con los años logró {{decantar}} un estilo seco y sin adornos.
+- **coagular** [verbo] :: cuajar | espesar :: En esa consigna parecen {{coagular}} sentidos que antes circulaban sueltos.
+- **decantar** [verbo] :: depurar | afinar :: Con los años logró {{decantar}} un estilo seco y sin adornos.
 - **destilar** [verbo] :: depurar | extraer :: El prólogo intenta {{destilar}} las ideas centrales de toda su obra.
 - **exacerbar** [verbo] :: agudizar | intensificar :: La sobreexposición mediática suele {{exacerbar}} las tensiones ya existentes.
 - **atenuar** [verbo] :: suavizar | disminuir :: El tono irónico ayuda a {{atenuar}} la crudeza del diagnóstico.
@@ -68,17 +68,17 @@
 - **suscitar** [verbo] :: provocar | despertar :: La publicación volvió a {{suscitar}} viejas disputas sobre el canon.
 - **propiciar** [verbo] :: favorecer | facilitar :: Ese intercambio epistolar pudo {{propiciar}} un giro decisivo en su estética.
 - **entrañar** [verbo] :: implicar | suponer :: Toda traducción literal suele {{entrañar}} una pérdida de ritmo.
-- **comportar** [verbo] :: acarrear | implicar :: Adoptar esa premisa puede {{comportar}} consecuencias difíciles de sostener.
+- **comportar** [verbo] :: acarrear | implicar :: Aceptar esa hipótesis puede {{comportar}} riesgos metodológicos evidentes.
 - **conllevar** [verbo] :: acarrear | suponer :: La especialización extrema suele {{conllevar}} una pérdida de perspectiva general.
 - **revestir** [verbo] :: adquirir | cobrar :: Un gesto menor puede {{revestir}} una enorme importancia simbólica.
 - **acusar** [verbo] :: evidenciar | mostrar :: Sus últimos textos empiezan a {{acusar}} el desgaste de la polémica.
 - **delatar** [verbo] :: revelar | evidenciar :: Ese giro sintáctico parece {{delatar}} la influencia directa de su maestro.
-- **traslucir** [verbo] :: entrever | transparentar :: El tono mesurado deja {{traslucir}} una profunda desconfianza hacia el proyecto.
+- **traslucir** [verbo] :: transparentar | revelar :: El tono mesurado deja {{traslucir}} una profunda desconfianza hacia el proyecto.
 - **vislumbrar** [verbo] :: entrever | intuir :: En aquellos borradores ya se puede {{vislumbrar}} la tesis del libro futuro.
 - **atisbar** [verbo] :: divisar | vislumbrar :: Entre líneas apenas se alcanza a {{atisbar}} una salida posible.
 - **barruntar** [verbo] :: presentir | sospechar :: Quien lee con atención puede {{barruntar}} el desenlace antes del final.
 - **elidir** [verbo] :: omitir | suprimir :: El narrador prefiere {{elidir}} el episodio más violento del viaje.
 - **velar** [verbo] :: ocultar | encubrir :: El eufemismo sirve para {{velar}} la dureza de la decisión tomada.
-- **solapar** [verbo] :: superponer | encubrir :: El montaje tiende a {{solapar}} dos líneas temporales casi indistinguibles.
+- **solapar** [verbo] :: superponer | yuxtaponer :: El montaje tiende a {{solapar}} dos líneas temporales casi indistinguibles.
 - **imbricar** [verbo] :: entrelazar | ensamblar :: El ensayo busca {{imbricar}} biografía, archivo y teoría sin costuras.
 - **anudar** [verbo] :: enlazar | vincular :: La conclusión logra {{anudar}} las tres hipótesis planteadas al comienzo.

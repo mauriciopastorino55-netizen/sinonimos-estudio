@@ -17,7 +17,7 @@
 - **torsión** [sustantivo] :: giro | deformación :: La cita sufre una sutil {{torsión}} cuando se la saca de contexto.
 - **viraje** [sustantivo] :: giro | vuelco :: Su tercer libro representa un {{viraje}} inesperado hacia el ensayo breve.
 - **inflexión** [sustantivo] :: quiebre | viraje :: Aquel debate constituyó un punto de {{inflexión}} en la crítica argentina.
-- **deriva** [sustantivo] :: desviación | rumbo :: El artículo describe la lenta {{deriva}} del proyecto hacia el cinismo.
+- **deriva** [sustantivo] :: desviación | deslizamiento :: El artículo describe la lenta {{deriva}} del proyecto hacia el cinismo.
 - **repliegue** [sustantivo] :: retirada | retroceso :: Tras la derrota sobrevino un {{repliegue}} hacia temas íntimos y domésticos.
 - **reflujo** [sustantivo] :: retroceso | declive :: A la euforia inicial le siguió un {{reflujo}} conservador en las aulas.
 - **desvío** [sustantivo] :: rodeo | apartamiento :: Lejos de ser un error, ese {{desvío}} enriquece la línea central.
@@ -62,7 +62,7 @@
 - **reparo** [sustantivo] :: objeción | reserva :: Leyó el borrador con interés, pero anotó un {{reparo}} metodológico.
 - **matiz** [sustantivo] :: gradación | sutileza :: La traducción perdió un {{matiz}} decisivo en el último párrafo.
 - **alcance** [sustantivo] :: extensión | proyección :: Todavía es pronto para medir el {{alcance}} real de ese cambio.
-- **tenor** [sustantivo] :: tono | índole :: El {{tenor}} irónico de la carta desarmó por completo a sus rivales.
+- **tenor** [sustantivo] :: tono | sentido :: El {{tenor}} irónico de la carta desarmó por completo a sus rivales.
 - **índole** [sustantivo] :: naturaleza | carácter :: Se trata de un problema de {{índole}} política y no meramente técnica.
 - **impronta** [sustantivo] :: sello | marca :: Su enseñanza dejó una {{impronta}} reconocible en varias generaciones.
 - **cuño** [sustantivo] :: sello | origen :: La expresión tiene un claro {{cuño}} romántico que delata su época.

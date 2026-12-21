@@ -4,7 +4,7 @@
 
 - **contingente** [adjetivo] :: eventual | azaroso :: El ensayo recuerda que ese orden histórico es {{contingente}} y no natural.
 - **inmanente** [adjetivo] :: interno | inherente :: Propone un análisis {{inmanente}} que busca las leyes dentro del propio texto.
-- **trascendente** [adjetivo] :: superior | metafísico :: La obra rechaza cualquier fundamento {{trascendente}} ajeno a la historia.
+- **trascendente** [adjetivo] :: metafísico | suprasensible :: La obra rechaza cualquier fundamento {{trascendente}} ajeno a la historia.
 - **inherente** [adjetivo] :: inseparable | propio :: La ambigüedad es un rasgo {{inherente}} al lenguaje poético.
 - **intrínseco** [adjetivo] :: interno | esencial :: El valor {{intrínseco}} del archivo excede su uso coyuntural.
 - **extrínseco** [adjetivo] :: externo | ajeno :: Descarta todo criterio {{extrínseco}} que imponga normas desde afuera.
