@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sinonimos-estudio-v2';
+const CACHE_NAME = 'sinonimos-estudio-v3';
 const ASSETS = [
   './',
   './index.html',
