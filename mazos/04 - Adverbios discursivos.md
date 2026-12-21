@@ -1,27 +1,27 @@
 # Adverbios discursivos
 
-- **tácitamente** [adverbio] :: sin decirlo | de forma sobreentendida
-- **implícitamente** [adverbio] :: sin expresarlo | de modo indirecto
-- **ostensiblemente** [adverbio] :: de forma muy visible | abiertamente
-- **palmariamente** [adverbio] :: de manera indiscutible | con total evidencia
-- **cabalmente** [adverbio] :: por completo | con plena exactitud
-- **íntegramente** [adverbio] :: en su totalidad | sin omitir nada
-- **someramente** [adverbio] :: por encima | de manera superficial
-- **sucintamente** [adverbio] :: en pocas palabras | de forma resumida
-- **escuetamente** [adverbio] :: con brevedad estricta | sin adornos
-- **taxativamente** [adverbio] :: de manera terminante | sin admitir réplica
-- **categóricamente** [adverbio] :: rotundamente | sin dejar dudas
-- **tajantemente** [adverbio] :: de modo cortante | sin concesiones
-- **correlativamente** [adverbio] :: en relación mutua | a la par
-- **recíprocamente** [adverbio] :: mutuamente | en ambos sentidos
-- **subsidiariamente** [adverbio] :: en segundo plano | como respaldo
-- **tangencialmente** [adverbio] :: de soslayo | apenas rozando el asunto
-- **oblicuamente** [adverbio] :: de costado | de manera indirecta
-- **soslayadamente** [adverbio] :: con evasivas | pasando de largo
-- **subrepticiamente** [adverbio] :: a escondidas | con sigilo
-- **paulatinamente** [adverbio] :: poco a poco | de forma gradual
-- **inexorablemente** [adverbio] :: de manera inevitable | sin freno posible
-- **indefectiblemente** [adverbio] :: sin falta | de forma infalible
-- **insensiblemente** [adverbio] :: sin que se note | de modo imperceptible
-- **paradójicamente** [adverbio] :: de forma contradictoria | contra lo esperado
-- **presumiblemente** [adverbio] :: probablemente | según puede suponerse
+- **tácitamente** [adverbio] :: sin decirlo | de forma sobreentendida :: Ambas partes aceptaron {{tácitamente}} no reabrir aquella discusión.
+- **implícitamente** [adverbio] :: sin expresarlo | de modo indirecto :: Al citar ese texto, el autor asume {{implícitamente}} sus premisas.
+- **ostensiblemente** [adverbio] :: de forma muy visible | abiertamente :: Durante la charla se mostró {{ostensiblemente}} incómodo con la pregunta.
+- **palmariamente** [adverbio] :: de manera indiscutible | con total evidencia :: Los archivos desmienten {{palmariamente}} la versión que circuló durante años.
+- **cabalmente** [adverbio] :: por completo | con plena exactitud :: Sin leer las cartas cuesta comprender {{cabalmente}} el giro de su obra.
+- **íntegramente** [adverbio] :: en su totalidad | sin omitir nada :: La revista publicó {{íntegramente}} el debate sin editar ninguna intervención.
+- **someramente** [adverbio] :: por encima | de manera superficial :: En la introducción apenas repasa {{someramente}} la bibliografía previa.
+- **sucintamente** [adverbio] :: en pocas palabras | de forma resumida :: El prólogo expone {{sucintamente}} los objetivos de la investigación.
+- **escuetamente** [adverbio] :: con brevedad estricta | sin adornos :: Respondió {{escuetamente}} que no tenía nada más que agregar.
+- **taxativamente** [adverbio] :: de manera terminante | sin admitir réplica :: La norma prohíbe {{taxativamente}} modificar el texto sin autorización.
+- **categóricamente** [adverbio] :: rotundamente | sin dejar dudas :: El autor negó {{categóricamente}} haber participado en aquella edición.
+- **tajantemente** [adverbio] :: de modo cortante | sin concesiones :: El ensayo rechaza {{tajantemente}} cualquier explicación determinista.
+- **correlativamente** [adverbio] :: en relación mutua | a la par :: Al crecer la oferta digital, cayó {{correlativamente}} el tiempo de lectura.
+- **recíprocamente** [adverbio] :: mutuamente | en ambos sentidos :: Teoría y práctica se modifican {{recíprocamente}} a lo largo del trabajo.
+- **subsidiariamente** [adverbio] :: en segundo plano | como respaldo :: El ensayo recurre {{subsidiariamente}} a la biografía cuando falta contexto.
+- **tangencialmente** [adverbio] :: de soslayo | apenas rozando el asunto :: El capítulo toca solo {{tangencialmente}} el problema de la traducción.
+- **oblicuamente** [adverbio] :: de costado | de manera indirecta :: La novela aborda {{oblicuamente}} la violencia política a través del humor.
+- **soslayadamente** [adverbio] :: con evasivas | pasando de largo :: El informe alude {{soslayadamente}} a errores que nadie quiere asumir.
+- **subrepticiamente** [adverbio] :: a escondidas | con sigilo :: Esa premisa se cuela {{subrepticiamente}} en el cierre del argumento.
+- **paulatinamente** [adverbio] :: poco a poco | de forma gradual :: El tono combativo fue cediendo {{paulatinamente}} hacia un registro reflexivo.
+- **inexorablemente** [adverbio] :: de manera inevitable | sin freno posible :: Ese camino conduce {{inexorablemente}} a una contradicción lógica.
+- **indefectiblemente** [adverbio] :: sin falta | de forma infalible :: Cada vez que se fuerza la teoría, aparecen {{indefectiblemente}} excepciones.
+- **insensiblemente** [adverbio] :: sin que se note | de modo imperceptible :: La crónica deriva {{insensiblemente}} hacia el ensayo filosófico.
+- **paradójicamente** [adverbio] :: de forma contradictoria | contra lo esperado :: La versión abreviada resultó, {{paradójicamente}}, más difícil de seguir.
+- **presumiblemente** [adverbio] :: probablemente | según puede suponerse :: Aquel borrador fue redactado {{presumiblemente}} hacia fines de la década.

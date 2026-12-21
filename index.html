@@ -747,6 +747,49 @@
       letter-spacing: 0.04em;
     }
 
+    /* Frase de ejemplo con hueco inline (misma geometría antes y después: cero saltos) */
+    .example-sentence {
+      width: 100%;
+      font-size: clamp(17px, calc(var(--word-size) * 0.68), 28px);
+      line-height: 1.54;
+      font-weight: 500;
+      color: var(--text);
+      text-align: center;
+      margin: 4px 0 2px;
+    }
+
+    .cloze-slot {
+      display: inline;
+      font: inherit;
+      font-weight: 760;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: transparent;
+      background-color: transparent;
+      background-repeat: no-repeat;
+      background-position: 0 88%;
+      background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background-size: 100% 2.5px;
+      padding: 0;
+      margin: 0;
+      transition: color 0.18s ease;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .cloze-slot .cloze-first {
+      color: var(--muted);
+    }
+
+    .cloze-slot.is-revealed {
+      color: var(--word-color);
+      background-image: none;
+    }
+
+    .cloze-slot.is-revealed .cloze-first {
+      color: inherit;
+    }
+
     .cue-list {
       width: 100%;
       display: flex;
@@ -1344,6 +1387,7 @@
 
           <div class="word-card" id="wordCard">
             <div class="category-label" id="categoryLabel"></div>
+            <div class="example-sentence view-hidden" id="exampleSentence" aria-live="polite"></div>
             <div class="answer-slot" id="answerSlot" aria-live="polite">
               <div class="answer-placeholder" id="answerPlaceholder"></div>
               <div class="answer-word view-hidden" id="answerWord"></div>
@@ -1460,6 +1504,11 @@
       <div class="switch" id="topbarSwitch"></div>
     </div>
 
+    <div class="toggle-row" id="exampleToggleRow" role="switch" aria-checked="true" tabindex="0">
+      <span>Mostrar frase de ejemplo</span>
+      <div class="switch on" id="exampleSwitch"></div>
+    </div>
+
     <div class="toggle-row" id="categoryToggleRow" role="switch" aria-checked="true" tabindex="0">
       <span>Mostrar categoría gramatical</span>
       <div class="switch on" id="categorySwitch"></div>
@@ -1512,14 +1561,14 @@
 
     const FALLBACK_SAMPLE_MD = `# Muestra: Verbos argumentativos
 
-- **aducir** [verbo] :: alegar | presentar como prueba
-- **soslayar** [verbo] :: pasar por alto | evitar de costado
-- **dirimir** [verbo] :: resolver una disputa | fallar sobre un conflicto
-- **subsumir** [verbo] :: incluir bajo una categoría | englobar en algo mayor
-- **escamotear** [verbo] :: ocultar con habilidad | hacer desaparecer un dato
-- **socavar** [verbo] :: minar desde abajo | debilitar los cimientos
-- **colegir** [verbo] :: deducir | sacar en conclusión
-- **matizar** [verbo] :: graduar una afirmación | introducir reservas`;
+- **aducir** [verbo] :: alegar | presentar como prueba :: La defensa suele {{aducir}} razones técnicas para frenar el debate.
+- **soslayar** [verbo] :: pasar por alto | evitar de costado :: Ningún análisis serio puede {{soslayar}} las condiciones materiales de edición.
+- **dirimir** [verbo] :: resolver una disputa | fallar sobre un conflicto :: El jurado debió {{dirimir}} una polémica que llevaba meses abierta.
+- **subsumir** [verbo] :: incluir bajo una categoría | englobar en algo mayor :: El ensayo evita {{subsumir}} casos singulares bajo una fórmula general.
+- **escamotear** [verbo] :: ocultar con habilidad | hacer desaparecer un dato :: El resumen parece {{escamotear}} el conflicto central del expediente.
+- **socavar** [verbo] :: minar desde abajo | debilitar los cimientos :: Esa contradicción interna termina por {{socavar}} la autoridad del narrador.
+- **colegir** [verbo] :: deducir | sacar en conclusión :: De ese silencio cabe {{colegir}} que la reforma generó resistencias.
+- **matizar** [verbo] :: graduar una afirmación | introducir reservas :: Al final del capítulo intenta {{matizar}} una afirmación demasiado rotunda.`;
 
     const WORD_COLORS = {
       yellow: { dark: '#fde047', light: '#ca8a04' },
@@ -1541,6 +1590,7 @@
       cueSize: 20,
       wordSize: 32,
       showTopbar: false,
+      showExample: true,
       showCategory: true,
       showFirstLetter: false
     };
@@ -1593,6 +1643,7 @@
     const wordCard = document.getElementById('wordCard');
     const reviewBadge = document.getElementById('reviewBadge');
     const categoryLabel = document.getElementById('categoryLabel');
+    const exampleSentence = document.getElementById('exampleSentence');
     const answerSlot = document.getElementById('answerSlot');
     const answerPlaceholder = document.getElementById('answerPlaceholder');
     const answerWord = document.getElementById('answerWord');
@@ -1627,6 +1678,8 @@
     const wordSizeVal = document.getElementById('wordSizeVal');
     const topbarToggleRow = document.getElementById('topbarToggleRow');
     const topbarSwitch = document.getElementById('topbarSwitch');
+    const exampleToggleRow = document.getElementById('exampleToggleRow');
+    const exampleSwitch = document.getElementById('exampleSwitch');
     const categoryToggleRow = document.getElementById('categoryToggleRow');
     const categorySwitch = document.getElementById('categorySwitch');
     const firstLetterToggleRow = document.getElementById('firstLetterToggleRow');
@@ -1708,11 +1761,12 @@
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line || line.startsWith('#') || /^---+$/.test(line)) continue;
-        const sepIdx = line.indexOf('::');
-        if (sepIdx === -1) continue;
+        const parts = line.split('::');
+        if (parts.length < 2) continue;
 
-        let left = line.slice(0, sepIdx).trim();
-        const right = line.slice(sepIdx + 2).trim();
+        let left = parts[0].trim();
+        const right = parts[1].trim();
+        const example = parts.length >= 3 ? parts.slice(2).join('::').trim() : '';
         if (!left || !right) continue;
 
         // Quitar viñeta inicial opcional (- , * , • )
@@ -1731,7 +1785,7 @@
         const cues = right.split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
         if (!word || !cues.length) continue;
 
-        cards.push({ word, category, cues });
+        cards.push({ word, category, cues, example });
       }
       return cards;
     }
@@ -1852,6 +1906,9 @@
       topbarSwitch.classList.toggle('on', !!settings.showTopbar);
       topbarToggleRow.setAttribute('aria-checked', String(!!settings.showTopbar));
       studyView.classList.toggle('show-topbar', !!settings.showTopbar);
+
+      exampleSwitch.classList.toggle('on', !!settings.showExample);
+      exampleToggleRow.setAttribute('aria-checked', String(!!settings.showExample));
 
       categorySwitch.classList.toggle('on', !!settings.showCategory);
       categoryToggleRow.setAttribute('aria-checked', String(!!settings.showCategory));
@@ -1981,6 +2038,17 @@
     topbarToggleRow.addEventListener('click', toggleTopbar);
     topbarToggleRow.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTopbar(); }
+    });
+
+    function toggleExample() {
+      settings.showExample = !settings.showExample;
+      saveJSON(STORE_SETTINGS_KEY, settings);
+      applySettings();
+      if (currentView === 'study' && activeDoc) renderStudyCard();
+    }
+    exampleToggleRow.addEventListener('click', toggleExample);
+    exampleToggleRow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExample(); }
     });
 
     function toggleCategory() {
@@ -2487,16 +2555,42 @@
         categoryLabel.style.visibility = 'hidden';
       }
 
-      if (isRevealed) {
-        wordCard.classList.add('is-revealed');
-        answerPlaceholder.classList.add('view-hidden');
-        answerWord.textContent = card.word;
-        answerWord.classList.remove('view-hidden');
+      const useExample = !!(settings.showExample && card.example);
+      wordCard.classList.toggle('is-revealed', isRevealed);
+
+      if (useExample) {
+        answerSlot.classList.add('view-hidden');
+        exampleSentence.classList.remove('view-hidden');
+        const revealedCls = isRevealed ? ' is-revealed' : '';
+        const formatSlot = (targetText) => {
+          const t = String(targetText || '').trim();
+          if (!t) return '';
+          if (settings.showFirstLetter && !isRevealed && t.length > 1) {
+            return `<span class="cloze-slot${revealedCls}"><span class="cloze-first">${escapeHtml(t.charAt(0))}</span>${escapeHtml(t.slice(1))}</span>`;
+          }
+          return `<span class="cloze-slot${revealedCls}">${escapeHtml(t)}</span>`;
+        };
+        if (/\{\{[^}]+\}\}/.test(card.example)) {
+          const parts = card.example.split(/(\{\{[^}]+\}\})/g);
+          exampleSentence.innerHTML = parts.map(part => {
+            const m = part.match(/^\{\{([^}]+)\}\}$/);
+            return m ? formatSlot(m[1]) : escapeHtml(part);
+          }).join('');
+        } else {
+          exampleSentence.innerHTML = `${escapeHtml(card.example)} ${formatSlot(card.word)}`;
+        }
       } else {
-        wordCard.classList.remove('is-revealed');
-        answerWord.classList.add('view-hidden');
-        answerPlaceholder.classList.remove('view-hidden');
-        answerPlaceholder.textContent = settings.showFirstLetter ? `${card.word.charAt(0)}…` : '';
+        exampleSentence.classList.add('view-hidden');
+        answerSlot.classList.remove('view-hidden');
+        if (isRevealed) {
+          answerPlaceholder.classList.add('view-hidden');
+          answerWord.textContent = card.word;
+          answerWord.classList.remove('view-hidden');
+        } else {
+          answerWord.classList.add('view-hidden');
+          answerPlaceholder.classList.remove('view-hidden');
+          answerPlaceholder.textContent = settings.showFirstLetter ? `${card.word.charAt(0)}…` : '';
+        }
       }
 
       thumbDock.innerHTML = '';
