@@ -111,6 +111,7 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
+      overscroll-behavior-y: none;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -670,6 +671,8 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      will-change: transform, opacity;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
     }
 
     .review-badge {
@@ -1640,6 +1643,7 @@
     const topbarFill = document.getElementById('topbarFill');
     const studySettingsBtn = document.getElementById('studySettingsBtn');
     const studyCardArea = document.getElementById('studyCardArea');
+    const studyUnit = studyCardArea.querySelector('.study-unit');
     const wordCard = document.getElementById('wordCard');
     const reviewBadge = document.getElementById('reviewBadge');
     const categoryLabel = document.getElementById('categoryLabel');
@@ -2709,6 +2713,36 @@
       updateTopbar();
     }
 
+    function goToPrevCard() {
+      if (!activeDoc || !session || !session.queue.length) return false;
+      clearAutoNextTimer();
+      if (session.pos > 0) {
+        session.pos -= 1;
+        isRevealed = false;
+        saveSession(activeDoc.id, session);
+        renderStudyCard();
+        updateTopbar();
+        return true;
+      }
+      if (isRevealed) {
+        isRevealed = false;
+        renderStudyCard();
+        return true;
+      }
+      return false;
+    }
+
+    function goToNextCard() {
+      if (!activeDoc || !session || session.pos >= session.queue.length) return false;
+      clearAutoNextTimer();
+      session.pos += 1;
+      isRevealed = false;
+      saveSession(activeDoc.id, session);
+      renderStudyCard();
+      updateTopbar();
+      return true;
+    }
+
     studyCardArea.addEventListener('click', () => {
       if (suppressNextClick || settingsDrawer.classList.contains('open')) return;
       if (!isRevealed) {
@@ -2781,21 +2815,27 @@
       }, 150);
     }
 
-    // Swipe → en práctica: arrastre 1:1 para volver al menú principal
+    // Gestos en práctica:
+    //  - Swipe → : arrastre 1:1 para volver al menú principal
+    //  - Swipe ↓ : vuelve al ejemplo anterior con hueco vacío y sus opciones
+    //  - Swipe ↑ : pasa directo al ejemplo siguiente y sus opciones
     let sTouchX = 0;
     let sTouchY = 0;
     let sLastX = 0;
+    let sLastY = 0;
     let sLastTime = 0;
     let sVx = 0;
-    let sDragMode = null;
+    let sVy = 0;
+    let sDragMode = null; // null | 'home' | 'vertical' | 'ignore'
 
     studyView.addEventListener('touchstart', (e) => {
       if (isTransitioning || settingsDrawer.classList.contains('open') || e.touches.length !== 1) return;
       const t = e.touches[0];
       sTouchX = sLastX = t.clientX;
-      sTouchY = t.clientY;
+      sTouchY = sLastY = t.clientY;
       sLastTime = Date.now();
       sVx = 0;
+      sVy = 0;
       sDragMode = null;
     }, { passive: true });
 
@@ -2807,7 +2847,9 @@
       const now = Date.now();
       const dt = Math.max(8, now - sLastTime);
       sVx = 0.65 * ((t.clientX - sLastX) / dt) + 0.35 * sVx;
+      sVy = 0.65 * ((t.clientY - sLastY) / dt) + 0.35 * sVy;
       sLastX = t.clientX;
+      sLastY = t.clientY;
       sLastTime = now;
 
       if (sDragMode === null) {
@@ -2815,17 +2857,63 @@
         if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.35) {
           sDragMode = 'home';
           studyView.style.transition = 'none';
+        } else if (Math.abs(dy) > Math.abs(dx) * 1.2) {
+          sDragMode = 'vertical';
+          if (studyUnit) studyUnit.style.transition = 'none';
         } else {
           sDragMode = 'ignore';
         }
       }
 
-      if (sDragMode !== 'home') return;
-      e.preventDefault();
-      studyView.style.transform = `translateX(${Math.max(0, dx)}px)`;
+      if (sDragMode === 'home') {
+        e.preventDefault();
+        studyView.style.transform = `translateX(${Math.max(0, dx)}px)`;
+      } else if (sDragMode === 'vertical') {
+        e.preventDefault();
+        if (studyUnit && !studyCardArea.classList.contains('view-hidden')) {
+          const clamped = Math.max(-90, Math.min(90, dy * 0.38));
+          studyUnit.style.transform = `translateY(${clamped}px)`;
+        }
+      }
     }, { passive: false });
 
+    function animateVerticalSwap(direction, actionFn) {
+      const changed = actionFn();
+      if (!studyUnit || studyCardArea.classList.contains('view-hidden')) return;
+      if (!changed) {
+        studyUnit.style.transition = '';
+        studyUnit.style.transform = '';
+        return;
+      }
+      const enterFrom = direction === 'next' ? 28 : -28;
+      studyUnit.style.transition = 'none';
+      studyUnit.style.opacity = '0.35';
+      studyUnit.style.transform = `translateY(${enterFrom}px)`;
+      void studyUnit.offsetWidth;
+      studyUnit.style.transition = '';
+      studyUnit.style.opacity = '';
+      studyUnit.style.transform = '';
+    }
+
     function finishStudySwipe(e) {
+      if (sDragMode === 'vertical') {
+        suppressNextClick = true;
+        setTimeout(() => { suppressNextClick = false; }, 120);
+        const t = e.changedTouches[0];
+        const dy = t.clientY - sTouchY;
+        sDragMode = null;
+
+        if (dy > 48 || sVy > 0.35) {
+          animateVerticalSwap('prev', goToPrevCard);
+        } else if (dy < -48 || sVy < -0.35) {
+          animateVerticalSwap('next', goToNextCard);
+        } else if (studyUnit) {
+          studyUnit.style.transition = '';
+          studyUnit.style.transform = '';
+        }
+        return;
+      }
+
       if (sDragMode !== 'home') {
         sDragMode = null;
         return;
@@ -2924,6 +3012,16 @@
       if (currentView !== 'study' || !activeDoc || !session) return;
       if (e.key === 'Escape') {
         showHomeView(true);
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        animateVerticalSwap('prev', goToPrevCard);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        animateVerticalSwap('next', goToNextCard);
         return;
       }
       if (session.pos >= session.queue.length) return;
