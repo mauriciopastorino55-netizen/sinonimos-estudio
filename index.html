@@ -30,7 +30,7 @@
       --danger-bg: rgba(255, 80, 100, 0.14);
       --title-grad-start: #ffffff;
       --cue-size: 20px;
-      --word-size: 32px;
+      --example-size: 21px;
       --slide-dur: 0.30s;
       --fade-dur: 0.24s;
       --word-color: #fde047;
@@ -687,7 +687,7 @@
     /* Tarjeta de palabra (arriba, unidad física limpia, sin raya adentro) */
     .word-card {
       width: 100%;
-      min-height: calc(var(--word-size) * 2.15 + 34px);
+      min-height: calc(var(--example-size) * 3.4 + 34px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -720,14 +720,14 @@
 
     .answer-slot {
       width: 100%;
-      min-height: calc(var(--word-size) * 1.35);
+      min-height: calc(var(--example-size) * 1.9);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .answer-word {
-      font-size: var(--word-size);
+      font-size: calc(var(--example-size) * 1.45);
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.015em;
@@ -740,9 +740,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: calc(var(--word-size) * 1.18);
+      min-height: calc(var(--example-size) * 1.65);
       color: var(--muted);
-      font-size: calc(var(--word-size) * 0.85);
+      font-size: calc(var(--example-size) * 1.2);
       font-weight: 600;
       letter-spacing: 0.04em;
     }
@@ -750,7 +750,7 @@
     /* Frase de ejemplo con hueco inline (misma geometría antes y después: cero saltos) */
     .example-sentence {
       width: 100%;
-      font-size: clamp(17px, calc(var(--word-size) * 0.68), 28px);
+      font-size: var(--example-size);
       line-height: 1.54;
       font-weight: 500;
       color: var(--text);
@@ -1485,18 +1485,18 @@
 
     <div class="slider-group">
       <div class="slider-label">
-        <span>Tamaño de pistas</span>
-        <span id="cueSizeVal">20 px</span>
+        <span>Tamaño de ejemplo</span>
+        <span id="exampleSizeVal">21 px</span>
       </div>
-      <input type="range" id="cueSizeSlider" min="16" max="28" step="1" value="20" />
+      <input type="range" id="exampleSizeSlider" min="16" max="30" step="1" value="21" />
     </div>
 
     <div class="slider-group">
       <div class="slider-label">
-        <span>Tamaño de palabra</span>
-        <span id="wordSizeVal">32 px</span>
+        <span>Tamaño de sinónimos</span>
+        <span id="cueSizeVal">20 px</span>
       </div>
-      <input type="range" id="wordSizeSlider" min="24" max="42" step="1" value="32" />
+      <input type="range" id="cueSizeSlider" min="16" max="28" step="1" value="20" />
     </div>
 
     <div class="toggle-row" id="topbarToggleRow" role="switch" aria-checked="false" tabindex="0">
@@ -1588,7 +1588,7 @@
       holdSec: 2.0,
       retryMode: 'end',
       cueSize: 20,
-      wordSize: 32,
+      exampleSize: 21,
       showTopbar: false,
       showExample: true,
       showCategory: true,
@@ -1674,8 +1674,8 @@
     const retryGroup = document.getElementById('retryGroup');
     const cueSizeSlider = document.getElementById('cueSizeSlider');
     const cueSizeVal = document.getElementById('cueSizeVal');
-    const wordSizeSlider = document.getElementById('wordSizeSlider');
-    const wordSizeVal = document.getElementById('wordSizeVal');
+    const exampleSizeSlider = document.getElementById('exampleSizeSlider');
+    const exampleSizeVal = document.getElementById('exampleSizeVal');
     const topbarToggleRow = document.getElementById('topbarToggleRow');
     const topbarSwitch = document.getElementById('topbarSwitch');
     const exampleToggleRow = document.getElementById('exampleToggleRow');
@@ -1895,13 +1895,15 @@
         btn.classList.toggle('active', btn.dataset.retry === retryVal);
       });
 
+      const exSize = Math.max(16, Math.min(30, Number(settings.exampleSize) || 21));
+      settings.exampleSize = exSize;
       document.documentElement.style.setProperty('--cue-size', `${settings.cueSize}px`);
-      document.documentElement.style.setProperty('--word-size', `${settings.wordSize}px`);
+      document.documentElement.style.setProperty('--example-size', `${exSize}px`);
 
       cueSizeSlider.value = String(settings.cueSize);
       cueSizeVal.textContent = `${settings.cueSize} px`;
-      wordSizeSlider.value = String(settings.wordSize);
-      wordSizeVal.textContent = `${settings.wordSize} px`;
+      exampleSizeSlider.value = String(exSize);
+      exampleSizeVal.textContent = `${exSize} px`;
 
       topbarSwitch.classList.toggle('on', !!settings.showTopbar);
       topbarToggleRow.setAttribute('aria-checked', String(!!settings.showTopbar));
@@ -2023,8 +2025,8 @@
       applySettings();
     });
 
-    wordSizeSlider.addEventListener('input', () => {
-      settings.wordSize = Number(wordSizeSlider.value);
+    exampleSizeSlider.addEventListener('input', () => {
+      settings.exampleSize = Number(exampleSizeSlider.value);
       saveJSON(STORE_SETTINGS_KEY, settings);
       applySettings();
     });
