@@ -716,24 +716,14 @@
       letter-spacing: -0.005em;
     }
 
-    /* Contenedor de respuesta con altura fija reservada (cero saltos al revelar) */
+    /* Contenedor de palabra arriba: limpio, sin recuadro ni raya, altura fija */
     .answer-slot {
       width: 100%;
-      min-height: calc(var(--word-size) * 1.45 + 22px);
+      min-height: calc(var(--word-size) * 1.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 14px;
-      border-radius: 16px;
-      border: 1px dashed var(--border-strong);
-      background: color-mix(in srgb, var(--surface) 45%, transparent);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .answer-slot.is-revealed {
-      border-style: solid;
-      border-color: color-mix(in srgb, var(--word-color) 32%, var(--border));
-      background: color-mix(in srgb, var(--word-color) 7%, transparent);
+      padding: 6px 8px;
     }
 
     .answer-word {
@@ -757,18 +747,11 @@
       letter-spacing: 0.04em;
     }
 
-    .answer-line {
-      width: 72px;
-      height: 2.5px;
-      border-radius: 999px;
-      background: var(--border-strong);
-    }
-
-    /* Zona inferior para el pulgar (altura estable para evitar saltos) */
+    /* Zona inferior para el pulgar: pistas antes de revelar -> Sí / No al revelar */
     .thumb-dock {
       flex-shrink: 0;
       width: 100%;
-      min-height: 158px;
+      min-height: 176px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -1328,9 +1311,8 @@
         <div class="study-stage" id="studyStage">
           <div class="review-badge view-hidden" id="reviewBadge">Repaso de pendientes</div>
           <div class="category-label" id="categoryLabel"></div>
-          <div class="cue-list" id="cueList"></div>
           <div class="answer-slot" id="answerSlot" aria-live="polite">
-            <div class="answer-placeholder" id="answerPlaceholder"><span class="answer-line"></span></div>
+            <div class="answer-placeholder" id="answerPlaceholder"></div>
             <div class="answer-word view-hidden" id="answerWord"></div>
           </div>
         </div>
@@ -1560,7 +1542,6 @@
     const studyStage = document.getElementById('studyStage');
     const reviewBadge = document.getElementById('reviewBadge');
     const categoryLabel = document.getElementById('categoryLabel');
-    const cueList = document.getElementById('cueList');
     const answerSlot = document.getElementById('answerSlot');
     const answerPlaceholder = document.getElementById('answerPlaceholder');
     const answerWord = document.getElementById('answerWord');
@@ -2398,42 +2379,27 @@
         categoryLabel.style.visibility = 'hidden';
       }
 
-      cueList.innerHTML = '';
-      card.cues.forEach(cue => {
-        const div = document.createElement('div');
-        div.className = 'cue-item';
-        div.textContent = cue;
-        cueList.appendChild(div);
-      });
-
       if (isRevealed) {
-        answerSlot.classList.add('is-revealed');
         answerPlaceholder.classList.add('view-hidden');
         answerWord.textContent = card.word;
         answerWord.classList.remove('view-hidden');
       } else {
-        answerSlot.classList.remove('is-revealed');
         answerWord.classList.add('view-hidden');
         answerPlaceholder.classList.remove('view-hidden');
-        if (settings.showFirstLetter) {
-          const initial = card.word.charAt(0);
-          answerPlaceholder.textContent = `${initial}…`;
-        } else {
-          answerPlaceholder.innerHTML = '<span class="answer-line"></span>';
-        }
+        answerPlaceholder.textContent = settings.showFirstLetter ? `${card.word.charAt(0)}…` : '';
       }
 
       thumbDock.innerHTML = '';
       if (!isRevealed) {
-        const revealBtn = document.createElement('button');
-        revealBtn.type = 'button';
-        revealBtn.className = 'btn-reveal';
-        revealBtn.textContent = 'Ver palabra';
-        revealBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          revealCurrentWord();
+        const list = document.createElement('div');
+        list.className = 'cue-list';
+        card.cues.forEach(cue => {
+          const div = document.createElement('div');
+          div.className = 'cue-item';
+          div.textContent = cue;
+          list.appendChild(div);
         });
-        thumbDock.appendChild(revealBtn);
+        thumbDock.appendChild(list);
       } else {
         const prompt = document.createElement('div');
         prompt.className = 'dock-prompt';
@@ -2532,7 +2498,7 @@
       updateTopbar();
     }
 
-    studyStage.addEventListener('click', () => {
+    studyCardArea.addEventListener('click', () => {
       if (suppressNextClick || settingsDrawer.classList.contains('open')) return;
       if (!isRevealed) revealCurrentWord();
     });
